@@ -677,6 +677,8 @@ svg .port{fill:var(--chip-bg);stroke:var(--wire-edge);stroke-width:1}
                           "f8":"Solo con la fuente por las bornas INPUT y sin el USB-C: mira «Cuando la pases a la tele»."}};
   var estado = {checks:{}, fuente:"2", ip:"", leds:30, ctrl:CTRL_DEFECTO};
   try { var g = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (g && typeof g === "object") { estado.checks = g.checks || {}; estado.fuente = g.fuente || "2"; estado.ip = g.ip || ""; estado.leds = g.leds || 30; if (CTRLS[g.ctrl]) estado.ctrl = g.ctrl; } } catch(e) {}
+  // Desde el menú de la web se puede abrir con el controlador elegido: wled.html?c=gledopto o ?c=sp803e
+  try { var cUrl = new URLSearchParams(location.search).get("c"); if (CTRLS[cUrl]) estado.ctrl = cUrl; } catch(e) {}
   function normLeds(v){ v = parseInt(v, 10); return (v >= 1 && v <= 150) ? v : 30; }
   function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch(e) {} }
 

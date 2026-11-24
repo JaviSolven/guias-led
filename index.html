@@ -2,80 +2,471 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guías LED para Hyperion</title>
-<meta name="description" content="Guías paso a paso para que Hyperion mueva las luces LED del monitor y de la tele: tira DX Light (Robobloq) con puente, y tira WLED con GLEDOPTO GL-C-616WL o SP803E.">
+<meta name="description" content="Las luces LED del monitor y de la tele con Hyperion, por casos: una o dos tiras USB con el puente, y tira WLED con GLEDOPTO GL-C-616WL o SP803E.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
+/* Índice de consulta: menú fijo a la izquierda (arriba en el móvil) y una ficha por caso.
+   Mismos colores y letras que las guías. */
 :root{
   --bg:#f3f5f7; --surface:#ffffff; --fg:#1a1f27; --muted:#596273; --line:#d9dee6;
-  --accent:#0d7480; --accent-soft:#e2f2f3;
+  --accent:#0d7480; --accent-soft:#e2f2f3; --on-accent:#ffffff;
+  --warn-bg:#fff4dc; --warn-fg:#7a4b00; --warn-line:#f0d08c;
+  --si:#1f7a45; --si-bg:#e3f3e8; --no:#a8321f; --no-bg:#fbe6e2; --duda:#7a5a00; --duda-bg:#fff4dc;
+  --pcb:#22303a; --pcb-fg:#e9eef2;
+  --w-red:#d33a2c; --w-green:#2b9a52; --w-white:#f7f7f7; --w-edge:#8a929e;
   --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
   --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#0f1317; --surface:#171c22; --fg:#e5e9ee; --muted:#9aa4b3; --line:#2a313b;
-  --accent:#43b8c2; --accent-soft:#16343a; color-scheme:dark}}
+  --accent:#43b8c2; --accent-soft:#16343a; --on-accent:#0f1317;
+  --warn-bg:#2e2410; --warn-fg:#f3cd7c; --warn-line:#5c4718;
+  --si:#5fc98a; --si-bg:#163322; --no:#f08a78; --no-bg:#3a1a15; --duda:#f3cd7c; --duda-bg:#2e2410;
+  --pcb:#2b3a45; --pcb-fg:#e9eef2; --w-white:#eceff2; --w-edge:#69717d;
+  color-scheme:dark}}
+
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
-  padding:0 16px 48px}
-.wrap{max-width:760px;margin:0 auto}
-header{padding:40px 0 24px;display:grid;gap:10px}
-h1,h2{font-family:var(--f-display);line-height:1.2;margin:0;text-wrap:balance}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0;text-wrap:balance}
 h1{font-size:2rem;font-weight:700}
-h2{font-size:1.3rem;font-weight:700}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.02rem;font-weight:700;margin-top:6px}
 p{margin:0}
-.lead{color:var(--muted);max-width:62ch}
-.guias{display:grid;gap:16px}
-.guia{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px}
-.etiqueta{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.acciones a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);
-  color:var(--fg);text-decoration:none;font-size:.92rem;font-weight:500;background:var(--bg)}
-.acciones a.principal{background:var(--accent);border-color:var(--accent);color:#fff}
-@media (prefers-color-scheme: dark){.acciones a.principal{color:#0f1317}}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:4px;word-break:break-all}
+.t{font-family:var(--f-mono);font-weight:600;font-size:.8em;letter-spacing:.03em;padding:1px 6px;border-radius:4px;background:var(--pcb);color:var(--pcb-fg);white-space:nowrap}
+.w{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-1px;margin-right:4px;border:1px solid var(--w-edge)}
+.w.r{background:var(--w-red)} .w.g{background:var(--w-green)} .w.b{background:var(--w-white)}
+
+/* Estructura */
+.app{max-width:1180px;margin:0 auto;display:grid;gap:0 36px}
+@media (min-width:920px){.app{grid-template-columns:240px minmax(0,1fr)}}
+.menu{padding-block:20px 8px}
+@media (min-width:920px){.menu{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding-block:32px 24px}}
+.menu-boton{display:none;width:100%;font:inherit;font-weight:600;text-align:left;padding:10px 14px;border-radius:8px;
+  border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.menu-boton::after{content:"▾";float:right;color:var(--muted)}
+.menu-boton[aria-expanded="true"]::after{content:"▴"}
+@media (max-width:919px){
+  .js .menu-boton{display:block}
+  .js .menu-lista[data-cerrado]{display:none}
+  .menu{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px}
+}
+.menu-titulo{font-family:var(--f-display);font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--fg);display:block;margin-bottom:14px}
+.menu-lista{display:grid;gap:14px}
+@media (max-width:919px){.menu-lista{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:70vh;overflow-y:auto}}
+.grupo{display:grid;gap:2px}
+.grupo-nombre{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+.grupo a{display:block;text-decoration:none;color:var(--fg);font-size:.94rem;padding:5px 10px;border-radius:6px;border-left:3px solid transparent}
+.grupo a:hover{background:var(--accent-soft)}
+.grupo a[aria-current="true"]{background:var(--accent-soft);border-left-color:var(--accent);font-weight:600}
+
+main{padding-block:24px 56px;min-width:0;display:grid;gap:22px}
+@media (min-width:920px){main{padding-top:32px}}
+.cabecera{display:grid;gap:10px;padding-bottom:4px}
+.lead{color:var(--muted);max-width:66ch}
+
+/* Tarjetas de elegir caso */
+.casos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.caso{display:grid;gap:4px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.caso:hover{border-color:var(--accent)}
+.caso b{font-family:var(--f-display);font-size:1.02rem}
+.caso span{color:var(--muted);font-size:.9rem}
+
+/* Fichas */
+.ficha{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:14px;min-width:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ficha > .lead{color:var(--muted)}
+.kv{display:grid;gap:0;margin:0;border-top:1px solid var(--line)}
+.kv > div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;padding:9px 0;border-bottom:1px solid var(--line)}
+@media (max-width:620px){.kv > div{grid-template-columns:1fr}}
+.kv dt{font-weight:600;font-size:.92rem}
+.kv dd{margin:0;min-width:0}
+ul.lista,ol.lista{margin:0;padding-left:1.25em;display:grid;gap:5px}
+.tabla{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--bg)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.estado{display:inline-block;font-size:.8rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.estado.si{color:var(--si);background:var(--si-bg)} .estado.no{color:var(--no);background:var(--no-bg)} .estado.duda{color:var(--duda);background:var(--duda-bg)}
+.aviso{background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-line);border-radius:8px;padding:10px 14px;font-size:.95rem}
+.acciones{display:flex;flex-wrap:wrap;gap:8px}
+.acciones a{display:inline-flex;align-items:center;padding:7px 13px;border-radius:8px;border:1px solid var(--line);
+  color:var(--fg);text-decoration:none;font-size:.9rem;font-weight:500;background:var(--bg)}
+.acciones a.principal{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .acciones a:hover{border-color:var(--accent)}
-.acciones a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-footer{padding-top:28px;color:var(--muted);font-size:.88rem;display:grid;gap:6px}
+.ir{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem;align-items:baseline}
+.ir span{color:var(--muted)}
+footer{color:var(--muted);font-size:.88rem;display:grid;gap:4px;padding-top:6px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
+<div class="app">
+
+<nav class="menu" aria-label="Menú">
+  <a class="menu-titulo" href="#inicio">Guías LED para Hyperion</a>
+  <button type="button" class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu-lista">Menú</button>
+  <div class="menu-lista" id="menu-lista">
+    <div class="grupo">
+      <div class="grupo-nombre">Tira USB del monitor</div>
+      <a href="#una-tira">Una tira</a>
+      <a href="#dos-tiras">Dos tiras (con barra)</a>
+    </div>
+    <div class="grupo">
+      <div class="grupo-nombre">Tira WLED</div>
+      <a href="#gledopto">GLEDOPTO GL-C-616WL</a>
+      <a href="#sp803e">SP803E</a>
+    </div>
+    <div class="grupo">
+      <div class="grupo-nombre">Montajes completos</div>
+      <a href="#monitor">Monitor: USB + WLED</a>
+      <a href="#tele">Tele de 55"</a>
+    </div>
+    <div class="grupo">
+      <div class="grupo-nombre">Consulta rápida</div>
+      <a href="#retraso">Que vaya sincronizado</a>
+      <a href="#esquinas">Esquinas de la tira</a>
+      <a href="#compatibles">Qué tiras sirven</a>
+      <a href="#compras">Compras y enlaces</a>
+      <a href="#descargas">Guías y descargas</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="cabecera" id="inicio">
   <h1>Guías LED para Hyperion</h1>
-  <p class="lead">Guías paso a paso para que Hyperion mueva las luces LED del monitor y de la tele, copiando los colores de la pantalla. Pensadas para alguien que no lo ha hecho nunca.</p>
-</header>
+  <p class="lead">Todo lo de las luces del monitor y de la tele, ordenado por casos. Cada ficha resume lo que hay que saber y lleva a la parte exacta de la guía completa, paso a paso.</p>
+</section>
 
-<main class="guias">
-  <section class="guia">
-    <div class="etiqueta">Tira USB del monitor</div>
-    <h2>Tira DX Light (Robobloq) con Hyperion</h2>
-    <p>Para las tiras USB que se manejan con el programa DX Light (por ejemplo, los kits MIWATT para monitor). Hyperion no las reconoce, así que un pequeño programa hace de puente. Incluye el paquete del puente, que puede manejar dos tiras a la vez.</p>
-    <div class="acciones">
-      <a class="principal" href="hyperion.html">Abrir la guía</a>
-      <a href="Guia-Hyperion-DX-Light.pdf">PDF</a>
-      <a href="hyperion-robobloq.zip" download>Paquete del puente (zip, unos 61 KB)</a>
-    </div>
-  </section>
+<div class="casos">
+  <a class="caso" href="#una-tira"><b>Una tira USB</b><span>La MIWATT del monitor con el puente.</span></a>
+  <a class="caso" href="#dos-tiras"><b>Dos tiras USB</b><span>La de siempre y una barra debajo, en una sola instancia.</span></a>
+  <a class="caso" href="#gledopto"><b>WLED con GLEDOPTO</b><span>Controlador con cable de red. El de la tele.</span></a>
+  <a class="caso" href="#sp803e"><b>WLED con SP803E</b><span>Controlador por wifi.</span></a>
+  <a class="caso" href="#monitor"><b>Monitor completo</b><span>Tira USB en los lados y WLED abajo.</span></a>
+  <a class="caso" href="#tele"><b>Tele de 55"</b><span>GLEDOPTO, tira de 5 m y fuente.</span></a>
+</div>
 
-  <section class="guia">
-    <div class="etiqueta">Tira WLED</div>
-    <h2>Tira WLED con GLEDOPTO GL-C-616WL o SP803E</h2>
-    <p>Tira WS2812B de 5 m con un controlador WLED, por cable de red o por wifi, como segunda luz en Hyperion. Arriba de la guía eliges tu controlador y te enseña solo sus pasos.</p>
-    <div class="acciones">
-      <a class="principal" href="wled.html">Abrir la guía</a>
-      <a href="Guia-WLED-GLEDOPTO.pdf">PDF para el GLEDOPTO</a>
-      <a href="Guia-WLED-SP803E.pdf">PDF para el SP803E</a>
-    </div>
-  </section>
-</main>
+<!-- ============ TIRA USB: UNA ============ -->
+<section class="ficha" id="una-tira">
+  <div class="eyebrow">Tira USB del monitor · MIWATT con DX Light</div>
+  <h2>Una tira</h2>
+  <p class="lead">La tira USB del monitor, en los lados y arriba. Hyperion no la reconoce, así que un programa pequeño, el puente, le traduce los colores.</p>
+  <dl class="kv">
+    <div><dt>La tira</dt><dd>Kit MIWATT de 24" que se maneja con el programa DX Light: 54 LEDs, enchufada por USB a la torre.</dd></div>
+    <div><dt>Cómo le llegan los colores</dt><dd>Hyperion → puente (dentro del PC, puerto 5568) → USB → tira.</dd></div>
+    <div><dt>En Hyperion</dt><dd>Controlador LED <code>udpraw</code> · IP <code>127.0.0.1</code> · puerto <code>5568</code> · orden de color RGB · número de LEDs: los de tu tira (54).</dd></div>
+    <div><dt>Captura de pantalla</dt><dd>La de la plataforma (DDA).</dd></div>
+    <div><dt>El puente</dt><dd>Carpeta <code>C:\hyperion-robobloq</code>, sacada del paquete zip. Instalado como servicio de Windows («Puente Hyperion Robobloq»): arranca solo y sin ventanas.</dd></div>
+    <div><dt>Importante</dt><dd>DX Light cerrado y quitado del inicio de Windows. Si los dos mandan colores a la vez, la tira parpadea.</dd></div>
+  </dl>
+  <h3>Los ficheros que vas a usar</h3>
+  <div class="tabla"><table>
+    <tr><th>Fichero</th><th>Para qué</th></tr>
+    <tr><td><code>probar_tira.bat</code></td><td>Comprueba que el puente ve la tira y hace una prueba de colores.</td></tr>
+    <tr><td><code>contar_leds.bat</code></td><td>Pinta la tira en bloques de 10 para contar los LEDs de cada lado.</td></tr>
+    <tr><td><code>iniciar_puente.bat</code></td><td>El puente con ventana, para pruebas.</td></tr>
+    <tr><td><code>instalar_servicio.bat</code></td><td>Con clic derecho → Ejecutar como administrador. Deja el puente arrancando solo con Windows.</td></tr>
+    <tr><td><code>desinstalar_servicio.bat</code></td><td>Quita el servicio.</td></tr>
+    <tr><td><code>zonas_34.bat</code> / <code>zonas_60.bat</code></td><td>Modo normal (34 zonas de color) o modo detalle (un color por LED). Se aplica al momento.</td></tr>
+    <tr><td><code>accesos_escritorio.bat</code></td><td>Pone los dos modos como accesos directos en el escritorio.</td></tr>
+  </table></div>
+  <div class="acciones">
+    <a class="principal" href="hyperion.html">Guía completa</a>
+    <a href="Guia-Hyperion-DX-Light.pdf">PDF</a>
+    <a href="hyperion-robobloq.zip" download>Paquete del puente (zip)</a>
+  </div>
+  <div class="ir"><span>Ir a la guía:</span>
+    <a href="hyperion.html#f5">Probar la tira</a>
+    <a href="hyperion.html#f10">Conectar Hyperion</a>
+    <a href="hyperion.html#f12">Dónde está cada LED</a>
+    <a href="hyperion.html#f13">Ajuste fino</a>
+    <a href="hyperion.html#f14">Arranque automático</a>
+    <a href="hyperion.html#f16">Problemas</a>
+  </div>
+</section>
+
+<!-- ============ TIRA USB: DOS ============ -->
+<section class="ficha" id="dos-tiras">
+  <div class="eyebrow">Tira USB del monitor · dos kits MIWATT</div>
+  <h2>Dos tiras (con barra debajo)</h2>
+  <p class="lead">Tu tira de siempre en los lados y arriba, y otro kit igual en recto debajo del monitor (la «barra»). Como son el mismo modelo, se ven igual de brillantes y del mismo color.</p>
+  <dl class="kv">
+    <div><dt>Puente</dt><dd>Versión 1.3.0 o posterior. Copia también <code>configurar_tiras.bat</code> e <code>invertir_barra.bat</code>.</dd></div>
+    <div><dt>En Hyperion</dt><dd><b>Sigue habiendo una sola instancia</b>, con los cuatro lados. El puente reparte: lados y arriba a tu tira, abajo a la barra.</dd></div>
+    <div><dt>Los USB</dt><dd>Cada tira en su propio USB de la torre, mejor no en un hub sin alimentación. Se reconocen por su número de serie, así que da igual el puerto.</dd></div>
+    <div><dt>Configurar</dt><dd><code>configurar_tiras.bat</code> con clic derecho → Ejecutar como administrador. Te pregunta cuál es cada tira, dónde está su LED 1 y qué LEDs de la barra usas, y guarda <code>tiras.txt</code>.</dd></div>
+    <div><dt>Después, en Hyperion</dt><dd>Número de LEDs = los de los lados + los de abajo (por ejemplo, 54 + 25 = 79). En la distribución, abajo = los de debajo del monitor y el hueco («gap») a 0. Si el LED 1 se mueve en el dibujo, corrige la Posición de entrada sumando o restando los de abajo.</dd></div>
+    <div><dt>Barra al revés</dt><dd>Doble clic en <code>invertir_barra.bat</code>. Se aplica al momento.</dd></div>
+    <div><dt>Volver a una tira</dt><dd>Borra <code>C:\hyperion-robobloq\tiras.txt</code> y deja Hyperion como antes: el número de LEDs de siempre y abajo a 0.</dd></div>
+  </dl>
+  <p class="aviso">No es lo mismo que el «Monitor completo»: aquí las dos tiras son USB y van en una sola instancia. Si la de abajo es WLED, mira <a href="#monitor">Monitor: USB + WLED</a>.</p>
+  <div class="acciones">
+    <a class="principal" href="hyperion.html#f17">Guía: segunda tira</a>
+    <a href="hyperion.html#f16">Problemas</a>
+  </div>
+</section>
+
+<!-- ============ GLEDOPTO ============ -->
+<section class="ficha" id="gledopto">
+  <div class="eyebrow">Tira WLED · controlador con cable de red</div>
+  <h2>GLEDOPTO GL-C-616WL</h2>
+  <p class="lead">Controlador WLED con Ethernet y wifi. En la tapa pone «Elite 2D-EXMU». Hyperion lo maneja directamente, sin puente.</p>
+  <h3>Conexiones</h3>
+  <dl class="kv">
+    <div><dt>La tira</dt><dd>Salida 1 del lado <b>OUTPUT</b>, las tres palancas de arriba: <span class="w r"></span>rojo a <span class="t">V+</span>, <span class="w g"></span>verde a <span class="t">IO16</span> y <span class="w b"></span>blanco a <span class="t">GND</span>. Se pelan 10 mm, se levanta la palanca, se mete el cable y se baja.</dd></div>
+    <div><dt>Corriente para probar</dt><dd>Cargador de pared de 5 V por el <b>USB-C</b> (hasta 3 A). No al USB de la torre: lo dice su etiqueta.</dd></div>
+    <div><dt>Corriente para la tele</dt><dd>Fuente de 5 V y 8 A en <b>INPUT</b> <span class="t">V+</span> <span class="t">V-</span> (aguanta 15 A).</dd></div>
+    <div><dt>Red</dt><dd>Cable al puerto Ethernet, que viene activado de fábrica. Si no aparece en la red: WLED → Config → WiFi Setup → Ethernet Type «Gledopto Series with Ethernet».</dd></div>
+    <div><dt>Segunda salida</dt><dd><span class="t">V+</span> <span class="t">IO2</span> <span class="t">GND</span>, libre para otra tira, por ejemplo unas torres.</dd></div>
+  </dl>
+  <p class="aviso">Admite de 5 a 24 V y pasa a la tira la misma tensión que recibe. Con tu tira de 5 V, usa siempre una fuente o un cargador de <b>5 V</b>.</p>
+  <h3>WLED (Config → LED Preferences)</h3>
+  <dl class="kv">
+    <div><dt>Salida de LEDs</dt><dd>Type WS281x · Color Order GRB · GPIO <b>16</b> · Length: los LEDs que uses. Si sale una segunda salida con GPIO 2 y no tienes nada conectado, quítala.</dd></div>
+    <div><dt>Relé</dt><dd>Relay GPIO 18 con Invert marcado. Viene así de fábrica.</dd></div>
+    <div><dt>Sync Interfaces</dt><dd>Receive UDP realtime marcado. Viene así de fábrica.</dd></div>
+    <div><dt>Actualizar WLED</dt><dd>Solo con el fichero que termina en <code>_ESP32_Ethernet.bin</code>. Con otro, deja de funcionar el cable de red.</dd></div>
+  </dl>
+  <div class="tabla"><table>
+    <tr><th>Corriente desde</th><th>Límite de corriente en WLED</th></tr>
+    <tr><td>Cargador de 5 V y 1 A</td><td class="num">700 mA</td></tr>
+    <tr><td>Cargador de 5 V y 2 A</td><td class="num">1.400 mA</td></tr>
+    <tr><td>Cargador de 5 V y 2,4 A</td><td class="num">1.700 mA</td></tr>
+    <tr><td>Cargador de 5 V y 3 A</td><td class="num">1.900 mA</td></tr>
+    <tr><td>Fuente de 5 V y 8 A por INPUT</td><td class="num">6.000 mA</td></tr>
+  </table></div>
+  <h3>Botón Function y Hyperion</h3>
+  <dl class="kv">
+    <div><dt>Function</dt><dd>Pulsación corta: enciende o apaga. 1 segundo: cambia el color. 10 segundos: vuelve a fábrica y abre la red <code>WLED-AP</code> (contraseña <code>wled1234</code>).</dd></div>
+    <div><dt>En Hyperion</dt><dd>Su propia instancia, controlador <code>wled</code> con la IP que tiene por cable (la ves en WLED → Info), y «Restaurar estado original» marcado.</dd></div>
+  </dl>
+  <div class="acciones">
+    <a class="principal" href="wled.html?c=gledopto">Guía con el GLEDOPTO</a>
+    <a href="Guia-WLED-GLEDOPTO.pdf">PDF del GLEDOPTO</a>
+  </div>
+  <div class="ir"><span>Ir a la guía:</span>
+    <a href="wled.html?c=gledopto#f1">Conexiones</a>
+    <a href="wled.html?c=gledopto#f3">Red</a>
+    <a href="wled.html?c=gledopto#f4">WLED</a>
+    <a href="wled.html?c=gledopto#f5">Hyperion</a>
+    <a href="wled.html?c=gledopto#fallos">Problemas</a>
+  </div>
+</section>
+
+<!-- ============ SP803E ============ -->
+<section class="ficha" id="sp803e">
+  <div class="eyebrow">Tira WLED · controlador por wifi</div>
+  <h2>BTF-LIGHTING SP803E</h2>
+  <p class="lead">Controlador WLED por wifi. En la tapa pone «WLED-ESP32». Hyperion lo maneja directamente, sin puente.</p>
+  <h3>Conexiones</h3>
+  <dl class="kv">
+    <div><dt>La tira</dt><dd>Lado derecho, bornas de tornillo: <span class="w r"></span>rojo a <span class="t">VCC</span>, <span class="w g"></span>verde a <span class="t">DATA</span> y <span class="w b"></span>blanco a <span class="t">GND</span>. <span class="t">PWM1</span>, <span class="t">PWM2</span> y <span class="t">PWM3</span> no se usan.</dd></div>
+    <div><dt>Corriente para probar</dt><dd>Clavija redonda <span class="t">5~24V DC</span> (hasta 4 A): cable USB a clavija con un cargador, o un adaptador de 5 V. Si se conecta al revés no se estropea: simplemente no enciende.</dd></div>
+    <div><dt>Corriente para la tele</dt><dd>Bornas <span class="t">VCC</span> y <span class="t">GND</span> del lado izquierdo. La clavija no llega a los 6 A que puede pedir la tira de 5 m.</dd></div>
+    <div><dt>Wifi</dt><dd>Red <code>WLED-AP</code>, contraseña <code>wled1234</code>, página <code>4.3.2.1</code> → WIFI SETTINGS → tu wifi de <b>2,4 GHz</b> → Save &amp; Connect.</dd></div>
+    <div><dt>Botón KEY</dt><dd>10 segundos para reiniciarlo si no aparece la red WLED-AP.</dd></div>
+    <div><dt>USB-C</dt><dd>Para actualizar o rescatar WLED desde <code>install.wled.me</code>. Mandar los colores por USB es solo un experimento: WLED tiene un fallo conocido que lo cuelga.</dd></div>
+  </dl>
+  <h3>WLED (Config → LED Preferences)</h3>
+  <dl class="kv">
+    <div><dt>Salida de LEDs</dt><dd>Type WS281x · Color Order GRB · GPIO <b>16</b> · Length: los LEDs que uses.</dd></div>
+    <div><dt>Wifi estable</dt><dd>En WiFi Setup, marca «Disable WiFi sleep».</dd></div>
+    <div><dt>Sync Interfaces</dt><dd>Receive UDP realtime marcado. Viene así de fábrica.</dd></div>
+  </dl>
+  <div class="tabla"><table>
+    <tr><th>Corriente desde</th><th>Límite de corriente en WLED</th></tr>
+    <tr><td>USB de la torre (puerto normal)</td><td class="num">400 mA</td></tr>
+    <tr><td>USB de la torre (puerto azul, USB 3.0)</td><td class="num">700 mA</td></tr>
+    <tr><td>Cargador de 5 V y 1 A</td><td class="num">800 mA</td></tr>
+    <tr><td>Adaptador de 5 V y 1,2 A</td><td class="num">1.000 mA</td></tr>
+    <tr><td>Cargador de 5 V y 2 A</td><td class="num">1.500 mA</td></tr>
+    <tr><td>Cargador de 5 V y 2,4 A</td><td class="num">1.800 mA</td></tr>
+    <tr><td>Cargador de 5 V y 3 A</td><td class="num">2.000 mA</td></tr>
+    <tr><td>Fuente de 5 V y 8 A por las bornas</td><td class="num">6.000 mA</td></tr>
+  </table></div>
+  <div class="acciones">
+    <a class="principal" href="wled.html?c=sp803e">Guía con el SP803E</a>
+    <a href="Guia-WLED-SP803E.pdf">PDF del SP803E</a>
+  </div>
+  <div class="ir"><span>Ir a la guía:</span>
+    <a href="wled.html?c=sp803e#f1">Conexiones</a>
+    <a href="wled.html?c=sp803e#f3">Wifi</a>
+    <a href="wled.html?c=sp803e#f4">WLED</a>
+    <a href="wled.html?c=sp803e#f5">Hyperion</a>
+    <a href="wled.html?c=sp803e#usb">Plan B por USB</a>
+    <a href="wled.html?c=sp803e#fallos">Problemas</a>
+  </div>
+</section>
+
+<!-- ============ MONITOR COMPLETO ============ -->
+<section class="ficha" id="monitor">
+  <div class="eyebrow">Montaje completo</div>
+  <h2>Monitor: tira USB + tira WLED</h2>
+  <p class="lead">La MIWATT en los lados y arriba, y la tira WLED debajo, en el borde de atrás de la mesa, mirando a la pared. Entre las dos rodean el monitor por los cuatro lados.</p>
+  <div class="tabla"><table>
+    <tr><th></th><th>Tira USB (MIWATT)</th><th>Tira WLED</th></tr>
+    <tr><td>Dónde va</td><td>Lados y arriba del monitor</td><td>Abajo, en el borde de atrás de la mesa</td></tr>
+    <tr><td>Cómo le llegan los colores</td><td>USB a la torre, a través del puente</td><td>Por la red (cable o wifi), directamente desde Hyperion</td></tr>
+    <tr><td>En Hyperion</td><td>Su instancia de siempre. <b>No se toca.</b></td><td>Una instancia nueva, «Tira WLED»: controlador <code>wled</code>, abajo = Length</td></tr>
+  </table></div>
+  <ul class="lista">
+    <li><b>Iguala el brillo:</b> la WLED brilla más, porque la MIWATT va limitada por el USB. Baja el brillo en la instancia «Tira WLED».</li>
+    <li><b>El mismo suavizado</b> en las dos instancias, para que reaccionen al mismo ritmo.</li>
+    <li><b>Prueba:</b> el punto de luz que da la vuelta tiene que pasar de una tira a la otra sin saltos.</li>
+  </ul>
+  <div class="acciones">
+    <a class="principal" href="wled.html#mesa">Guía: cómo queda en la mesa</a>
+    <a href="wled.html#f5">Añadirla a Hyperion</a>
+    <a href="wled.html#f7">Igualar las dos tiras</a>
+  </div>
+</section>
+
+<!-- ============ TELE ============ -->
+<section class="ficha" id="tele">
+  <div class="eyebrow">Montaje completo</div>
+  <h2>Tele de 55" con GLEDOPTO</h2>
+  <p class="lead">La tira BTF de 5 m detrás de la tele, con el GLEDOPTO y su fuente, manejada por el Hyperion del PC conectado a la tele.</p>
+  <ol class="lista">
+    <li><b>Mide</b> el contorno por donde irá pegada la tira. LEDs = metros × 30 (unos 105 en una de 55").</li>
+    <li><b>Corta lo que sobre del final</b>, nunca del principio, que es donde va el conector.</li>
+    <li><b>Esquinas:</b> con doble doblez (mira <a href="#esquinas">Esquinas de la tira</a>). Prueba la tira encendida antes de pegarla.</li>
+    <li><b>Corriente:</b> fuente de 5 V y 8 A en INPUT <span class="t">V+</span> <span class="t">V-</span>. Si la fuente tiene clavija redonda, con un cable hembra de 5,5 × 2,5 mm a cables pelados. En WLED, límite de 6.000 mA.</li>
+    <li><b>Red:</b> el PC y el GLEDOPTO, los dos por cable al mismo router o switch.</li>
+    <li><b>Hyperion:</b> en la distribución de LEDs, los de cada lado y la esquina donde empieza la tira.</li>
+    <li>Si en blanco el final de la tira se ve amarillento, lleva corriente de la fuente también a los cables extra rojo y blanco del final.</li>
+  </ol>
+  <div class="acciones">
+    <a class="principal" href="wled.html?c=gledopto#tele">Guía: pasarla a la tele</a>
+    <a href="#gledopto">Ficha del GLEDOPTO</a>
+  </div>
+</section>
+
+<!-- ============ RETRASO ============ -->
+<section class="ficha" id="retraso">
+  <div class="eyebrow">Consulta rápida</div>
+  <h2>Que vaya sincronizado</h2>
+  <p class="lead">El retraso que se nota casi nunca viene de la red, sino de dos ajustes de Hyperion.</p>
+  <dl class="kv">
+    <div><dt>Captura de pantalla</dt><dd>30 veces por segundo, o 60 si el PC va sobrado. Si está baja, puede añadir hasta una décima de segundo.</dd></div>
+    <div><dt>Suavizado</dt><dd>50–100 milésimas, o desactivado si juegas mucho. Con 150–200 se nota el retraso.</dd></div>
+    <div><dt>Varias instancias</dt><dd>El mismo suavizado en todas, para que las tiras reaccionen igual.</dd></div>
+    <div><dt>Red</dt><dd>Por cable va siempre estable. Por wifi, mira en WLED → Info que la señal pase del 60 % y marca «Disable WiFi sleep».</dd></div>
+  </dl>
+  <p class="lead">Los nombres exactos de los ajustes pueden variar un poco según la versión de Hyperion.</p>
+  <div class="acciones"><a href="hyperion.html#f13">Guía: ajuste fino de Hyperion</a></div>
+</section>
+
+<!-- ============ ESQUINAS ============ -->
+<section class="ficha" id="esquinas">
+  <div class="eyebrow">Consulta rápida</div>
+  <h2>Esquinas de la tira</h2>
+  <p class="lead">No hace falta comprar codos: se dobla la propia tira, pero con <b>dos dobleces</b>. Con uno solo, la tira sale dada la vuelta y los LEDs miran a la tele en vez de a la pared.</p>
+  <ol class="lista">
+    <li>En la esquina, busca un hueco entre dos LEDs (a 30 LEDs por metro hay unos 3 cm).</li>
+    <li><b>Primer doblez:</b> dobla la tira hacia atrás sobre sí misma, como una hoja por la mitad.</li>
+    <li><b>Segundo doblez:</b> dóblala en diagonal, a 45°, hacia el nuevo lado. Sale girada 90° y con los LEDs otra vez mirando a la pared.</li>
+    <li>Aplasta suave, sin marcar con fuerza, y sujeta el pliegue con cinta de doble cara.</li>
+  </ol>
+  <ul class="lista">
+    <li>Practica antes con una tira de papel de 1 cm con una cara pintada.</li>
+    <li>Prueba la tira encendida antes de pegarla. Puede que en cada esquina quede un LED tapado: es normal.</li>
+    <li>Sin doblar: corta en la esquina y une con conectores en L para tira de 3 pines y 10 mm. Son cómodos, pero a veces hacen mal contacto.</li>
+  </ul>
+</section>
+
+<!-- ============ COMPATIBLES ============ -->
+<section class="ficha" id="compatibles">
+  <div class="eyebrow">Consulta rápida</div>
+  <h2>Qué tiras sirven con Hyperion</h2>
+  <div class="tabla"><table>
+    <tr><th>Tira</th><th>¿Sirve?</th><th>Cómo</th></tr>
+    <tr><td>MIWATT con el programa DX-Light: kits de monitor de 24, 27 y 32", barra de 60 cm, tira de escritorio de 1,6 m</td><td><span class="estado si">Sí</span></td><td>Con el puente</td></tr>
+    <tr><td>MIWATT serie «Luz de monitor de juegos», con el programa DX-Lighting</td><td><span class="estado duda">Probable</span></td><td>Con el puente; sin comprobar</td></tr>
+    <tr><td>Tiras WS2812B / WS2812E de 5 V, como la BTF</td><td><span class="estado si">Sí</span></td><td>Con un controlador WLED (GLEDOPTO o SP803E)</td></tr>
+    <tr><td>MIWATT o Govee de tele con sensor o cámara</td><td><span class="estado no">No</span></td><td>Copian la pantalla ellas solas; el PC no les manda colores</td></tr>
+    <tr><td>Govee H6168 (TV Backlight de 2,4 m)</td><td><span class="estado no">No</span></td><td>No está en la lista de DreamView de Govee: solo admite un color para toda la tira</td></tr>
+    <tr><td>Tiras con mando o Bluetooth y USB solo para la corriente</td><td><span class="estado no">No</span></td><td>El PC no les puede mandar colores</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ COMPRAS ============ -->
+<section class="ficha" id="compras">
+  <div class="eyebrow">Consulta rápida</div>
+  <h2>Compras y enlaces</h2>
+  <p class="lead">Precios de Amazon.es en noviembre de 2026. Pueden cambiar.</p>
+  <div class="tabla"><table>
+    <tr><th>Producto</th><th>Para qué</th><th>Precio</th></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B0G1M8NRY4">GLEDOPTO GL-C-616WL</a></td><td>Controlador WLED con cable de red</td><td class="num">35,50 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B0GR9JQR73">BTF-LIGHTING SP803E</a></td><td>Controlador WLED por wifi</td><td class="num">32,99 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B088BB8WTZ">BTF ECO 5 m, 30 LED/m, IP30</a></td><td>Tira WLED para la tele o la mesa</td><td class="num">20,99 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B088BRY2SH">BTF ECO 1 m, 60 LEDs</a></td><td>Tira WLED pequeña</td><td class="num">11,99 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B0GK136N55">MIWATT barra de 60 cm</a></td><td>Segunda tira USB, debajo del monitor</td><td class="num">17,00 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B0DXFFT8PS">MIWATT kit de 24"</a></td><td>Tira USB del monitor</td><td class="num">17,85 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B083QN65BB">Fuente de 5 V y 8 A</a></td><td>Corriente para la tira de la tele</td><td class="num">21,99 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B0BK9Q748H">Cable con conector hembra 5,5 × 2,5 mm (2 uds)</a></td><td>Llevar la fuente a las bornas del controlador</td><td class="num">9,89 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B0DX68NSQQ">Cable USB a clavija 5,5 × 2,1 mm (2 uds)</a></td><td>Cargador de móvil a la clavija del SP803E</td><td class="num">6,98 €</td></tr>
+    <tr><td><a href="https://www.amazon.es/dp/B09LQ64HTG">Cables con conector JST de 3 pines (20 juegos)</a></td><td>Opcional: unir tira y controlador sin cortar</td><td class="num">9,99 €</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ DESCARGAS ============ -->
+<section class="ficha" id="descargas">
+  <div class="eyebrow">Consulta rápida</div>
+  <h2>Guías y descargas</h2>
+  <dl class="kv">
+    <div><dt>Tira USB (DX Light)</dt><dd class="acciones"><a class="principal" href="hyperion.html">Guía</a><a href="Guia-Hyperion-DX-Light.pdf">PDF</a><a href="hyperion-robobloq.zip" download>Paquete del puente (zip, unos 61 KB)</a></dd></div>
+    <div><dt>Tira WLED</dt><dd class="acciones"><a class="principal" href="wled.html">Guía</a><a href="Guia-WLED-GLEDOPTO.pdf">PDF del GLEDOPTO</a><a href="Guia-WLED-SP803E.pdf">PDF del SP803E</a></dd></div>
+  </dl>
+</section>
 
 <footer>
   <p>Las casillas y los datos que rellenes en las guías se guardan solo en tu navegador.</p>
-  <p>Actualizado el 13/11/2026.</p>
+  <p>Actualizado el 24/11/2026.</p>
 </footer>
+
+</main>
 </div>
+
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var boton = document.getElementById("menu-boton");
+  var lista = document.getElementById("menu-lista");
+  var movil = window.matchMedia("(max-width: 919px)");
+  function cerrar(){ lista.setAttribute("data-cerrado", ""); boton.setAttribute("aria-expanded", "false"); }
+  function abrir(){ lista.removeAttribute("data-cerrado"); boton.setAttribute("aria-expanded", "true"); }
+  cerrar();
+  boton.addEventListener("click", function(){ lista.hasAttribute("data-cerrado") ? abrir() : cerrar(); });
+  lista.addEventListener("click", function(e){ if (e.target.closest("a") && movil.matches) cerrar(); });
+
+  // Marca en el menú la ficha que se está viendo
+  var enlaces = {};
+  document.querySelectorAll('.grupo a[href^="#"]').forEach(function(a){ enlaces[a.getAttribute("href").slice(1)] = a; });
+  function marcar(id){
+    Object.keys(enlaces).forEach(function(k){ enlaces[k].setAttribute("aria-current", k === id ? "true" : "false"); });
+  }
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){ if (en.isIntersecting) marcar(en.target.id); });
+    }, {rootMargin: "-30% 0px -60% 0px"});
+    Object.keys(enlaces).forEach(function(id){ var s = document.getElementById(id); if (s) obs.observe(s); });
+  }
+  if (location.hash && enlaces[location.hash.slice(1)]) marcar(location.hash.slice(1));
+})();
+</script>
 </body>
 </html>
