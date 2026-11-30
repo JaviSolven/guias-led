@@ -9,4 +9,4 @@ Web: https://javisolven.github.io/guias-led/
 - `alternar.html`: cambiar entre dos tiras USB (24" y 27") sin tocar Hyperion, con perfiles por tira.
 - `hyperion-robobloq-v1.3.0.zip`: el paquete anterior del puente (1.3.0), por si hace falta volver atrás.
 - Las mismas guías en PDF.
-- `xpar.html`: otra guía, FrameWarp (XPAR) con NVIDIA Latewarp en Crimson Desert, instalado desde RHI.
+- `xpar.html`: solo redirige a la guía XPAR, que ahora está en https://javisolven.github.io/guias-software/xpar.html
