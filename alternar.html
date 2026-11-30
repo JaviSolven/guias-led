@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alternar tiras USB</title>
+<meta name="description" content="Paso a paso para cambiar entre la tira USB del monitor de 24 pulgadas y la del de 27 sin tocar Hyperion, con perfiles por tira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Guía de una sola columna, por pasos numerados, con el mismo aspecto que la portada. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --fg:#1a1f27; --muted:#596273; --line:#d9dee6;
+  --accent:#0d7480; --accent-soft:#e2f2f3; --on-accent:#ffffff;
+  --warn-bg:#fff4dc; --warn-fg:#7a4b00; --warn-line:#f0d08c;
+  --pcb:#22303a; --pcb-fg:#e9eef2;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1317; --surface:#171c22; --fg:#e5e9ee; --muted:#9aa4b3; --line:#2a313b;
+  --accent:#43b8c2; --accent-soft:#16343a; --on-accent:#0f1317;
+  --warn-bg:#2e2410; --warn-fg:#f3cd7c; --warn-line:#5c4718;
+  --pcb:#2b3a45; --pcb-fg:#e9eef2;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:780px;margin:0 auto;display:grid;gap:22px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700}
+h3{font-size:1.02rem;font-weight:700;margin-top:4px}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:4px;word-break:break-all}
+pre{margin:0;font-family:var(--f-mono);font-size:.84rem;background:var(--pcb);color:var(--pcb-fg);padding:12px 14px;border-radius:8px;overflow-x:auto;line-height:1.5}
+.volver{padding-top:20px;font-size:.92rem}
+.volver a{text-decoration:none}
+header{display:grid;gap:10px}
+.lead{color:var(--muted);max-width:66ch}
+nav.indice{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+nav.indice ol{margin:6px 0 0;padding-left:1.3em;display:grid;gap:2px}
+nav.indice b{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:12px;min-width:0}
+.num{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+ol.pasos,ul.lista{margin:0;padding-left:1.3em;display:grid;gap:8px}
+ol.pasos > li::marker{font-weight:700;color:var(--accent)}
+.sub{display:block;color:var(--muted);font-size:.93rem;margin-top:3px}
+.nota{border-left:3px solid var(--accent);padding:4px 0 4px 12px;color:var(--muted);font-size:.95rem}
+.aviso{background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-line);border-radius:8px;padding:10px 14px;font-size:.95rem}
+.tabla{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--bg)}
+.flujo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.92rem}
+.flujo span{background:var(--accent-soft);border-radius:8px;padding:6px 10px}
+.flujo i{color:var(--muted);font-style:normal}
+footer{color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="volver"><a href="index.html">← Todas las guías</a></div>
+
+<header>
+  <h1>Alternar las tiras USB de 24" y 27"</h1>
+  <p class="lead">Para cuando usas a veces el monitor de 24" con su tira y a veces el de 27" con la suya, una cada vez. Hyperion se configura una sola vez y el puente se adapta a la tira que esté enchufada.</p>
+</header>
+
+<nav class="indice" aria-label="Pasos">
+  <b>Pasos</b>
+  <ol>
+    <li><a href="#como">Cómo funciona</a></li>
+    <li><a href="#antes">Antes de empezar</a></li>
+    <li><a href="#hyperion">Configurar Hyperion una vez, con la de 27"</a></li>
+    <li><a href="#cambiar">Cambiar de tira (el día a día)</a></li>
+    <li><a href="#pantalla">Qué pantalla copia Hyperion</a></li>
+    <li><a href="#apagada">Cuando la pantalla se apaga o el PC se bloquea</a></li>
+    <li><a href="#perfiles">Perfiles por tira: esquinas exactas en las dos</a></li>
+    <li><a href="#probar">Comprobar que va bien</a></li>
+    <li><a href="#fallos">Si algo falla</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section id="como">
+  <div class="num">Paso 1</div>
+  <h2>Cómo funciona</h2>
+  <div class="flujo"><span>Hyperion (configurado para la de 27")</span><i>→</i><span>puente</span><i>→</i><span>la tira que esté enchufada</span></div>
+  <ul class="lista">
+    <li><b>El puente reconoce sola la tira enchufada.</b> Las dos son de la misma familia (MIWATT con DX Light). Al arrancar, o cuando cambias de tira, el puente coge la que encuentra y le pregunta cuántos LEDs tiene.</li>
+    <li><b>Hyperion manda siempre los mismos colores</b>, los de la tira con la que lo configuraste. El puente los reparte entre los LEDs de la tira que haya.</li>
+    <li><b>Por eso conviene configurar Hyperion con la tira más grande, la de 27".</b> Con la de 24" el puente junta los colores de forma uniforme a lo largo de toda la tira y las esquinas cuadran casi exactas. Al revés, Hyperion con la de 24" y la tira de 27", los LEDs de más se los llevan los primeros colores y todo se desplaza un poco.</li>
+    <li><b>Si quieres que las esquinas cuadren exactas en las dos,</b> está el paso 7: un perfil para cada tira. Pruébalo primero sin perfiles, que seguramente no haga falta.</li>
+  </ul>
+  <p class="aviso"><b>En Hyperion no hay que cargar nada al cambiar de tira.</b> Si tienes guardada una configuración para la de 24" y otra para la de 27", deja siempre la de 27". Y si las tienes como dos instancias, deja encendida solo la de 27": si las dos mandan colores al puente a la vez, la tira parpadea.</p>
+</section>
+
+<!-- 2 -->
+<section id="antes">
+  <div class="num">Paso 2</div>
+  <h2>Antes de empezar</h2>
+  <ul class="lista">
+    <li>Las dos tiras: la del monitor de 24" y la del de 27".</li>
+    <li>El puente funcionando como servicio de Windows («Puente Hyperion Robobloq»), en <code>C:\hyperion-robobloq</code>, como con tu tira de siempre.</li>
+    <li>Hyperion instalado y abriéndose en <code>http://localhost:8090</code>.</li>
+    <li>DX Light cerrado y quitado del inicio de Windows.</li>
+    <li>Saber abrir los <b>Servicios de Windows</b>: tecla Windows, escribe <code>services.msc</code> y pulsa Intro. Ahí está «Puente Hyperion Robobloq», con los botones <b>Detener</b>, <b>Iniciar</b> y <b>Reiniciar</b>.</li>
+    <li>Solo para los perfiles del paso 7: el puente en la <b>versión 1.4.0</b> o posterior. Allí se explica cómo actualizarlo.</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section id="hyperion">
+  <div class="num">Paso 3</div>
+  <h2>Configurar Hyperion una vez, con la de 27"</h2>
+  <p>Si Hyperion ya está configurado para la tira de 27" y el punto que da la vuelta pasa bien por las esquinas, sáltate este paso.</p>
+  <h3>Cuántos LEDs tiene la tira de 27"</h3>
+  <ol class="pasos">
+    <li>Enchufa <b>solo</b> la tira de 27" a la torre. La de 24", desenchufada.</li>
+    <li>Espera unos segundos y abre <code>C:\hyperion-robobloq\puente.log</code> con el Bloc de notas.</li>
+    <li>Busca abajo del todo una línea así: <code>Tira: id 000603, 66 LEDs, 27", firmware 1.7.3…</code>. El número delante de «LEDs» es el total de tu tira (66 es solo un ejemplo). Apúntalo.
+      <span class="sub">Si además ves «Hyperion manda 54 colores y se esperan 66», es el aviso de que Hyperion sigue configurado para la de 24". Es normal en este punto.</span></li>
+  </ol>
+  <h3>Cuántos LEDs hay en cada lado</h3>
+  <ol class="pasos">
+    <li>En <code>services.msc</code>, selecciona «Puente Hyperion Robobloq» y pulsa <b>Detener</b>.</li>
+    <li>Doble clic en <code>C:\hyperion-robobloq\contar_leds.bat</code>. La tira se pinta en bloques de 10 LEDs de colores, con el LED 1 en blanco, y la ventana dice qué color tiene cada bloque.</li>
+    <li>Siguiendo la tira desde el LED 1, cuenta cuántos LEDs hay en el primer lado, cuántos arriba y cuántos en el otro lado. Apunta los tres números. Tienen que sumar el total del registro.</li>
+    <li>Cierra la ventana de <code>contar_leds.bat</code> y en <code>services.msc</code> pulsa <b>Iniciar</b>.</li>
+  </ol>
+  <h3>Ponerlo en Hyperion</h3>
+  <ol class="pasos">
+    <li>Abre <code>http://localhost:8090</code>, ve a <b>Hardware LED</b> y elige la instancia de la tira, si tienes más de una.</li>
+    <li><b>Controlador LED:</b> no cambies nada (<code>udpraw</code>, <code>127.0.0.1</code>, puerto <code>5568</code>), salvo el <b>número de LEDs</b>, si te lo pide: pon el total de la tira de 27".</li>
+    <li><b>Distribución de LEDs:</b> pon los LEDs de la izquierda, arriba y derecha que contaste, y abajo 0. La posición de entrada y el sentido, como los tenías.</li>
+    <li>Guarda. En el dibujo, el LED 1 tiene que salir en la misma esquina donde está el LED 1 de verdad.</li>
+    <li>Opcional: guarda una copia de esta configuración de Hyperion, por si un día la tocas sin querer.</li>
+  </ol>
+  <p class="nota">Desde ahora, esta es la única configuración de Hyperion que necesitas, uses la tira que uses.</p>
+</section>
+
+<!-- 4 -->
+<section id="cambiar">
+  <div class="num">Paso 4</div>
+  <h2>Cambiar de tira (el día a día)</h2>
+  <ol class="pasos">
+    <li>Desenchufa del USB la tira que no vas a usar.</li>
+    <li>Enchufa la otra, en el mismo USB o en otro, da igual.</li>
+    <li>Espera <b>unos 5 segundos</b>. El puente busca tira cada 3 segundos; cuando la encuentra, le pregunta sus LEDs y sigue.</li>
+  </ol>
+  <p class="aviso"><b>No hay que tocar nada más:</b> ni reiniciar el servicio, ni el PC, ni cambiar Hyperion.</p>
+  <p class="nota">Mejor no tengas las dos tiras enchufadas a la vez: sin más configuración, el puente usa solo una, la primera que encuentra, y puede no ser la que quieres.</p>
+</section>
+
+<!-- 5 -->
+<section id="pantalla">
+  <div class="num">Paso 5</div>
+  <h2>Qué pantalla copia Hyperion</h2>
+  <p>Depende de cuántos monitores tengas conectados al PC a la vez. Hyperion no sigue «la pantalla activa»: copia <b>la pantalla que tiene elegida en su configuración de captura</b>.</p>
+  <div class="tabla"><table>
+    <tr><th>Situación</th><th>Qué pantalla copia</th></tr>
+    <tr><td><b>Solo un monitor conectado</b> (cambias el de 24" por el de 27")</td><td>Ese, siempre. No hay que tocar nada.</td></tr>
+    <tr><td><b>Los dos monitores conectados a la vez</b></td><td>El que esté elegido en Hyperion, <b>aunque estés trabajando en el otro</b>.</td></tr>
+  </table></div>
+  <h3>Si alguna vez tienes los dos monitores conectados a la vez</h3>
+  <ol class="pasos">
+    <li>En Hyperion, en el apartado de <b>captura de pantalla</b> (la de la plataforma, DDA), hay una opción para <b>elegir qué pantalla captura</b>. Elige la que tenga la tira.</li>
+    <li>Si un día cambias la tira al otro monitor, cambia también ahí la pantalla. Si no, la tira copiará el monitor equivocado.</li>
+  </ol>
+  <p class="nota">Los nombres exactos de esa opción pueden variar un poco según la versión de Hyperion. Si no la ves, sube el nivel de ajustes a Avanzado con el icono de la llave.</p>
+</section>
+
+<!-- 6 -->
+<section id="apagada">
+  <div class="num">Paso 6</div>
+  <h2>Cuando la pantalla se apaga o el PC se bloquea</h2>
+  <p>Hyperion deja de ver imagen, y la tira se queda apagada o con el último color, según el caso. Si quieres que se apague <b>siempre</b> cuando no hay imagen, el puente tiene la opción <code>--apagar-tras</code>: apaga la tira si pasan unos segundos sin recibir colores.</p>
+  <h3>Cómo activarla (con el servicio)</h3>
+  <ol class="pasos">
+    <li>En <code>C:\hyperion-robobloq</code>, clic derecho en <code>instalar_servicio.bat</code> → <b>Editar</b>. Se abre en el Bloc de notas.</li>
+    <li>Busca la línea <code>set "OPCIONES=--puerto 5568"</code> y déjala así: <code>set "OPCIONES=--puerto 5568 --apagar-tras 10"</code>. El 10 son los segundos sin colores antes de apagar; puedes poner otro número.
+      <span class="sub">Si esa línea tenía más cosas (por ejemplo <code>--sin-limite</code>), déjalas y añade <code>--apagar-tras 10</code> al final, dentro de las comillas.</span></li>
+    <li>Guarda y cierra el Bloc de notas.</li>
+    <li>Clic derecho en <code>instalar_servicio.bat</code> → <b>Ejecutar como administrador</b>. Quita el servicio viejo y lo vuelve a instalar con la opción nueva.</li>
+    <li>Para comprobarlo: cierra Hyperion o bloquea el PC y espera esos segundos. En <code>puente.log</code> saldrá «Sin datos de Hyperion en 10 s: apago la tira».</li>
+  </ol>
+  <p class="nota">Esta opción actúa cuando Hyperion deja de mandar colores. Si con la pantalla apagada la tira se queda encendida aunque la hayas activado, es que Hyperion sigue mandando el último color. Mándame una foto y lo vemos.</p>
+  <p class="nota">Para quitarla, borra <code> --apagar-tras 10</code> de esa línea y vuelve a ejecutar <code>instalar_servicio.bat</code> como administrador.</p>
+</section>
+
+<!-- 7 -->
+<section id="perfiles">
+  <div class="num">Paso 7 · opcional</div>
+  <h2>Perfiles por tira: esquinas exactas en las dos</h2>
+  <p>Solo si con la de 24" alguna esquina no te convence. El puente guarda un <b>perfil para cada tira</b>, reconocida por su número de serie, con cuántos LEDs tiene en cada lado. Así lleva los colores del lado 1 de Hyperion al lado 1 de la tira, los del lado 2 al lado 2, y así. Quedan exactas las dos.</p>
+  <p class="aviso"><b>En Hyperion no se carga ningún perfil.</b> Hyperion se queda siempre con la configuración de la de 27" (paso 3). Los perfiles los guarda y los usa el puente.</p>
+
+  <h3>A. Actualizar el puente a la versión 1.4.0</h3>
+  <ol class="pasos">
+    <li>Descarga el <a href="hyperion-robobloq.zip" download>paquete del puente</a> y descomprímelo (clic derecho → Extraer todo).</li>
+    <li>En <code>services.msc</code>, «Puente Hyperion Robobloq» → <b>Detener</b>.</li>
+    <li><b>Copia de seguridad, antes de tocar nada:</b> en el Explorador, copia la carpeta <code>C:\hyperion-robobloq</code> entera y pégala en <code>C:\</code> con el nombre <code>hyperion-robobloq_1.3.0</code>. Así guardas el puente que tienes ahora, con tu configuración.</li>
+    <li>Copia <code>robobloq_bridge.py</code> y <code>perfil_tira.bat</code> del paquete a <code>C:\hyperion-robobloq</code>. Si pregunta, <b>Reemplazar</b>.</li>
+    <li>En <code>services.msc</code> → <b>Iniciar</b>.</li>
+    <li>Abre <code>puente.log</code>: tiene que salir «Puente Hyperion -&gt; tira Robobloq, versión 1.4.0».</li>
+  </ol>
+  <p class="nota">Mientras no hagas ningún perfil, la versión 1.4.0 funciona exactamente igual que la 1.3.0: los perfiles solo se activan cuando existe <code>perfiles.txt</code>.</p>
+  <p class="nota"><b>Para volver a la versión anterior:</b> en <code>services.msc</code> → <b>Detener</b>; copia <code>robobloq_bridge.py</code> de <code>C:\hyperion-robobloq_1.3.0</code> a <code>C:\hyperion-robobloq</code> → <b>Reemplazar</b>; borra <code>C:\hyperion-robobloq\perfiles.txt</code> si existe; y → <b>Iniciar</b>. Si no hiciste la copia, el <a href="hyperion-robobloq-v1.3.0.zip" download>paquete de la versión 1.3.0</a> sigue en esta web.</p>
+
+  <h3>B. Perfil de la tira de 27" (la de Hyperion)</h3>
+  <ol class="pasos">
+    <li>Enchufa <b>solo</b> la tira de 27".</li>
+    <li>En <code>C:\hyperion-robobloq</code>, clic derecho en <code>perfil_tira.bat</code> → <b>Ejecutar como administrador</b>. Para el servicio mientras tanto y lo vuelve a arrancar al acabar.</li>
+    <li>La tira se pinta en bloques de 10, con el LED 1 en blanco. Contesta:
+      <ul class="lista">
+        <li><b>¿En cuántos lados está la tira?</b> 3 (pulsa Intro).</li>
+        <li><b>¿Cuántos LEDs hay en el lado 1?</b> Los del lado donde está el LED 1, el blanco.</li>
+        <li><b>¿Cuántos en el lado 2?</b> Los de arriba. El lado 3 lo calcula solo.</li>
+      </ul></li>
+    <li>Cada lado se enciende de un color: lado 1 rojo, lado 2 verde y lado 3 azul. Si el color cambia justo en las esquinas, contesta <b>s</b>. Si no, contesta <b>n</b> y vuelve a empezar contando otra vez.</li>
+    <li>Nombre del perfil: pulsa Intro para dejar el que propone (por ejemplo <code>monitor27</code>) o escribe otro.</li>
+    <li><b>¿Hyperion está configurado ahora mismo para ESTA tira?</b> Contesta <b>s</b>: es la del paso 3.</li>
+    <li>Al final dice «LISTO» y lo que ha guardado en <code>perfiles.txt</code>. Pulsa una tecla para cerrar.</li>
+  </ol>
+
+  <h3>C. Perfil de la tira de 24"</h3>
+  <ol class="pasos">
+    <li>Desenchufa la de 27" y enchufa <b>solo</b> la de 24".</li>
+    <li>Otra vez <code>perfil_tira.bat</code> con clic derecho → <b>Ejecutar como administrador</b>.</li>
+    <li>Cuenta los LEDs de cada lado igual que antes y confirma las esquinas.</li>
+    <li>Nombre: por ejemplo <code>monitor24</code>.</li>
+    <li><b>¿Has cambiado Hyperion y ahora está configurado para ESTA tira?</b> Contesta <b>n</b> (o pulsa Intro): Hyperion sigue con la de 27".</li>
+    <li><b>¿El LED 1 de esta tira está en la misma esquina y va hacia el mismo lado que en la tira con la que configuraste Hyperion?</b> Normalmente <b>s</b> (Intro). Si no lo sabes, contesta s y compruébalo en el paso 8.</li>
+  </ol>
+  <p>Al acabar, <code>perfiles.txt</code> queda más o menos así (con tus números y tus números de serie):</p>
+<pre>hyperion lados=18,30,18
+perfil monitor24 uuid=… lados=15,24,15
+perfil monitor27 uuid=… lados=18,30,18</pre>
+  <p class="nota">Desde ahora, cada vez que enchufes una tira, en <code>puente.log</code> saldrá «Perfil «monitor24»: lados … de la tira &lt;- lados … de Hyperion». Si sale «no tiene perfil», esa tira no está en <code>perfiles.txt</code>: hazle su perfil.</p>
+  <p class="nota"><b>Para dejar de usar perfiles:</b> borra <code>C:\hyperion-robobloq\perfiles.txt</code>. El puente lo nota en un segundo y vuelve al reparto normal.</p>
+</section>
+
+<!-- 8 -->
+<section id="probar">
+  <div class="num">Paso 8</div>
+  <h2>Comprobar que va bien</h2>
+  <ol class="pasos">
+    <li>Abre la <a href="hyperion.html">guía de la tira USB</a> en el PC de la tira y, arriba, pulsa <b>Abrir pantalla de prueba</b>. Ponla a pantalla completa.</li>
+    <li>Elige el <b>punto que da la vuelta</b>. El punto tiene que recorrer la tira sin saltos y doblar justo en las esquinas del monitor.</li>
+    <li>Elige <b>bordes de colores</b>: cada lado de la pantalla tiene un color, y tiene que salir en su lado de la tira, sin pasarse de las esquinas.</li>
+    <li>Haz las dos pruebas <b>con cada tira</b>: cambia de tira como en el paso 4 y repite.</li>
+  </ol>
+</section>
+
+<!-- 9 -->
+<section id="fallos">
+  <div class="num">Paso 9</div>
+  <h2>Si algo falla</h2>
+  <div class="tabla"><table>
+    <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+    <tr><td>Al cambiar de tira, la nueva no se enciende</td><td>Espera 10 segundos. Mira en <code>puente.log</code> si sale «Tira: id …» con sus LEDs. Si no, prueba otro USB y comprueba que DX Light está cerrado.</td></tr>
+    <tr><td>La tira parpadea o cambia de colores sin sentido</td><td>Hay dos cosas mandando a la vez: dos instancias de Hyperion con el mismo puerto, o DX Light abierto. Deja solo una.</td></tr>
+    <tr><td>Con la de 24" las esquinas se desplazan un poco</td><td>Normal sin perfiles. Haz los perfiles del paso 7.</td></tr>
+    <tr><td>Con perfiles, en una tira los colores van al revés</td><td>Vuelve a hacer su perfil y, en la pregunta del LED 1, contesta lo contrario. O abre <code>perfiles.txt</code> con el Bloc de notas y añade <code> sentido=contrario</code> al final de su línea.</td></tr>
+    <tr><td>En <code>puente.log</code> sale «el perfil … espera 66» y Hyperion manda otro número</td><td>Hyperion no tiene la configuración de la de 27" que apuntó el perfil. Déjala como en el paso 3, o vuelve a hacer el perfil de la de 27" contestando que Hyperion está configurado para ella.</td></tr>
+    <tr><td>La tira copia el otro monitor</td><td>Tienes los dos monitores conectados: elige la pantalla en la captura de Hyperion (paso 5).</td></tr>
+    <tr><td><code>perfil_tira.bat</code> dice «No he podido parar el servicio»</td><td>Ciérralo y ejecútalo con clic derecho → Ejecutar como administrador.</td></tr>
+    <tr><td><code>perfil_tira.bat</code> dice «Veo 2 tiras»</td><td>Desenchufa una: el perfil se hace con una sola tira enchufada.</td></tr>
+    <tr><td>Quieres volver a la versión anterior del puente</td><td>Mira «Para volver a la versión anterior», al final del apartado A del paso 7.</td></tr>
+  </table></div>
+</section>
+
+<footer>Actualizado el 30/11/2026.</footer>
+</div>
+</body>
+</html>

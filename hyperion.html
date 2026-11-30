@@ -961,7 +961,7 @@ Ahora, en Hyperion (en la instancia de siempre, Hardware LED):
     document.getElementById("descarga-pdf").hidden = false;
   } else if (MODO === "web") {
     // En la web, el zip está junto a la página
-    zipEstado.textContent = "Unos 61 KB";
+    zipEstado.textContent = "Unos 66 KB";
     btnZip.addEventListener("click", function () {
       var a = document.createElement("a"); a.href = "hyperion-robobloq.zip"; a.download = "hyperion-robobloq.zip";
       document.body.appendChild(a); a.click(); a.remove();

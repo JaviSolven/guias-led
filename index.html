@@ -122,6 +122,7 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:4px;padding-top:6px}
       <div class="grupo-nombre">Tira USB del monitor</div>
       <a href="#una-tira">Una tira</a>
       <a href="#dos-tiras">Dos tiras (con barra)</a>
+      <a href="#alternar">Alternar 24" y 27"</a>
     </div>
     <div class="grupo">
       <div class="grupo-nombre">Tira WLED</div>
@@ -154,6 +155,7 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:4px;padding-top:6px}
 <div class="casos">
   <a class="caso" href="#una-tira"><b>Una tira USB</b><span>La MIWATT del monitor con el puente.</span></a>
   <a class="caso" href="#dos-tiras"><b>Dos tiras USB</b><span>La de siempre y una barra debajo, en una sola instancia.</span></a>
+  <a class="caso" href="#alternar"><b>Alternar 24" y 27"</b><span>Una tira u otra, sin tocar Hyperion.</span></a>
   <a class="caso" href="#gledopto"><b>WLED con GLEDOPTO</b><span>Controlador con cable de red. El de la tele.</span></a>
   <a class="caso" href="#sp803e"><b>WLED con SP803E</b><span>Controlador por wifi.</span></a>
   <a class="caso" href="#monitor"><b>Monitor completo</b><span>Tira USB en los lados y WLED abajo.</span></a>
@@ -217,6 +219,32 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:4px;padding-top:6px}
   <div class="acciones">
     <a class="principal" href="hyperion.html#f17">Guía: segunda tira</a>
     <a href="hyperion.html#f16">Problemas</a>
+  </div>
+</section>
+
+<!-- ============ TIRA USB: ALTERNAR ============ -->
+<section class="ficha" id="alternar">
+  <div class="eyebrow">Tira USB del monitor · dos kits MIWATT, uno cada vez</div>
+  <h2>Alternar las tiras de 24" y 27"</h2>
+  <p class="lead">A veces el monitor de 24" con su tira y a veces el de 27" con la suya. Hyperion se configura una sola vez y el puente se adapta a la tira que esté enchufada.</p>
+  <dl class="kv">
+    <div><dt>Hyperion</dt><dd>Configurado <b>una sola vez</b> con la tira más grande, la de 27". No hay que cargar nada al cambiar de tira. Si tienes dos instancias, deja encendida solo una.</dd></div>
+    <div><dt>Cambiar de tira</dt><dd>Desenchufa una, enchufa la otra y espera unos 5 segundos. El puente la encuentra sola y le pregunta sus LEDs.</dd></div>
+    <div><dt>Esquinas</dt><dd>Con la de 27", exactas. Con la de 24", casi exactas. Para que cuadren exactas las dos: un <b>perfil por tira</b> con <code>perfil_tira.bat</code> (puente 1.4.0).</dd></div>
+    <div><dt>Qué pantalla copia</dt><dd>Con un solo monitor conectado, ese. Con los dos conectados, el que esté elegido en la captura de Hyperion.</dd></div>
+    <div><dt>Pantalla apagada</dt><dd>Para que la tira se apague sola: opción <code>--apagar-tras 10</code> en el servicio.</dd></div>
+  </dl>
+  <div class="acciones">
+    <a class="principal" href="alternar.html">Guía paso a paso</a>
+    <a href="hyperion-robobloq.zip" download>Paquete del puente (zip)</a>
+  </div>
+  <div class="ir"><span>Ir a la guía:</span>
+    <a href="alternar.html#hyperion">Configurar Hyperion</a>
+    <a href="alternar.html#cambiar">Cambiar de tira</a>
+    <a href="alternar.html#pantalla">Qué pantalla copia</a>
+    <a href="alternar.html#apagada">Pantalla apagada</a>
+    <a href="alternar.html#perfiles">Perfiles por tira</a>
+    <a href="alternar.html#fallos">Problemas</a>
   </div>
 </section>
 
@@ -428,7 +456,8 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:4px;padding-top:6px}
   <div class="eyebrow">Consulta rápida</div>
   <h2>Guías y descargas</h2>
   <dl class="kv">
-    <div><dt>Tira USB (DX Light)</dt><dd class="acciones"><a class="principal" href="hyperion.html">Guía</a><a href="Guia-Hyperion-DX-Light.pdf">PDF</a><a href="hyperion-robobloq.zip" download>Paquete del puente (zip, unos 61 KB)</a></dd></div>
+    <div><dt>Tira USB (DX Light)</dt><dd class="acciones"><a class="principal" href="hyperion.html">Guía</a><a href="Guia-Hyperion-DX-Light.pdf">PDF</a><a href="hyperion-robobloq.zip" download>Paquete del puente (zip, unos 66 KB)</a><a href="hyperion-robobloq-v1.3.0.zip" download>Versión anterior del puente (1.3.0)</a></dd></div>
+    <div><dt>Alternar tiras USB</dt><dd class="acciones"><a class="principal" href="alternar.html">Guía</a></dd></div>
     <div><dt>Tira WLED</dt><dd class="acciones"><a class="principal" href="wled.html">Guía</a><a href="Guia-WLED-GLEDOPTO.pdf">PDF del GLEDOPTO</a><a href="Guia-WLED-SP803E.pdf">PDF del SP803E</a></dd></div>
   </dl>
 </section>
@@ -436,7 +465,7 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:4px;padding-top:6px}
 <footer>
   <p>Las casillas y los datos que rellenes en las guías se guardan solo en tu navegador.</p>
   <p>Otras guías: <a href="xpar.html">XPAR (Frame Warp) en Crimson Desert</a>.</p>
-  <p>Actualizado el 24/11/2026.</p>
+  <p>Actualizado el 30/11/2026.</p>
 </footer>
 
 </main>
