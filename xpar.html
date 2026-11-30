@@ -132,6 +132,18 @@ textarea.fallback { width: 100%; min-height: 140px; font-family: var(--font-mono
 .manual li { padding-left: 2px; }
 .manual .files { display: block; margin-top: 6px; background: var(--surface); }
 
+/* Motores y modos */
+.explain > p { max-width: 70ch; }
+table.compare { min-width: 600px; }
+table.compare td { color: var(--fg); }
+table.compare td.case { white-space: normal; width: 26%; color: var(--muted); font-weight: 600; }
+.yes { color: var(--ok); font-weight: 600; }
+.no { color: var(--accent); font-weight: 600; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.mode { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.mode.pick { border-color: var(--accent); background: var(--accent-soft); }
+.mode ul { margin: 4px 0 0; padding-left: 1.15em; display: grid; gap: 4px; font-size: 0.94rem; }
+
 footer { color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -154,6 +166,66 @@ footer { color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; }
   <strong>Antes de nada</strong>
   <p>Si tienes otro complemento que se llame <code>FrameWarp.addon64</code> o use una carpeta <code>FrameWarp</code>, quítalo antes: se pisarían. XPAR es solo para jugar sin conexión: nunca en juegos online.</p>
 </div>
+
+<section class="phase explain" id="motores">
+  <div class="phase-head"><h2>Los dos motores y los tres modos</h2></div>
+  <p><strong>FrameWarp</strong> (el panel «XPAR» de ReShade) hace siempre lo mismo, elijas el motor que elijas: recoge del juego la imagen, la profundidad, los vectores de movimiento y la cámara (normalmente de DLSS), lee tu ratón y predice dónde estará la cámara en el siguiente refresco, y pinta en su propia ventana encima del juego a la frecuencia del monitor. Por eso, mientras funciona, G-Sync no actúa.</p>
+  <p>El <strong>motor de warp</strong> es solo la pieza que mueve los píxeles de la última imagen del juego a esa cámara nueva y rellena los huecos que aparecen.</p>
+  <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th></th><th>Motor XPAR (el de serie)</th><th>Motor NVIDIA Latewarp (opcional)</th></tr></thead>
+      <tbody>
+        <tr><td class="case">Quién lo hace</td><td>xPoiler, el autor de FrameWarp</td><td>NVIDIA: la DLL del Frame Warp de Reflex 2</td></tr>
+        <tr><td class="case">Tarjeta</td><td>Cualquiera con DirectX 12</td><td>Solo NVIDIA</td></tr>
+        <tr><td class="case">Huecos al girar</td><td>Su propio relleno: memoria del fondo y bordes, configurables</td><td>El relleno predictivo de NVIDIA</td></tr>
+        <tr><td class="case">Personajes y objetos que se mueven solos</td><td><span class="opt">XPAR Frame Generation</span>: también los mueve a la frecuencia del monitor</td><td>Van a los FPS del juego: cámara fluida, animaciones más a saltos</td></tr>
+        <tr><td class="case">Generación de fotogramas del juego</td><td><span class="yes">Sí</span>, con DLSS FG (hasta x4 útil) y FSR 3.1</td><td><span class="no">No</span>: se aparta en cuanto hay cualquiera</td></tr>
+        <tr><td class="case">Ajustes finos (bordes, memoria de fondo, miras)</td><td>Sí</td><td>No se aplican</td></tr>
+        <tr><td class="case">Novedades</td><td>Mejora en cada versión (la 2.5.0 quita estiramientos junto al personaje)</td><td>La DLL de NVIDIA no cambia</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>En resumen: Latewarp es el warp oficial de NVIDIA, pero solo para la cámara y sin generación de fotogramas. El motor XPAR hace más cosas y se combina con DLSS FG.</p>
+
+  <div class="modes">
+    <div class="mode">
+      <span class="eyebrow">Modo 1</span>
+      <h3>NVIDIA Latewarp</h3>
+      <p class="sub">Para probar el Frame Warp de NVIDIA tal cual.</p>
+      <ul>
+        <li>Generación de fotogramas <strong>apagada</strong>: la del juego, la de OptiScaler y Smooth Motion.</li>
+        <li><strong>Warp → Warp engine → NVIDIA Latewarp</strong>.</li>
+        <li>Tras cada actualización de XPAR hay que volver a elegirlo.</li>
+      </ul>
+    </div>
+    <div class="mode pick">
+      <span class="eyebrow">Modo 2 · para empezar</span>
+      <h3>Motor XPAR sin FG</h3>
+      <p class="sub">Lo más ágil en las acciones, con cámara y objetos fluidos.</p>
+      <ul>
+        <li>Generación de fotogramas <strong>apagada</strong>.</li>
+        <li><strong>Warp engine → XPAR</strong>.</li>
+        <li><span class="opt">XPAR Frame Generation</span> activado (viene así).</li>
+      </ul>
+    </div>
+    <div class="mode">
+      <span class="eyebrow">Modo 3</span>
+      <h3>Motor XPAR con DLSS FG</h3>
+      <p class="sub">La máxima fluidez: FG hasta unos 214 y XPAR hasta 240.</p>
+      <ul>
+        <li><strong>Warp engine → XPAR</strong>.</li>
+        <li>En el juego, <strong>DLSS Frame Generation en x2</strong>. Ni XeFG, ni la de OptiScaler, ni la dinámica.</li>
+        <li><span class="opt">XPAR Frame Generation</span> sale en gris: es normal, ahora mueve los objetos DLSS FG.</li>
+        <li>Atacar y esquivar llevan el retraso de la FG; XPAR solo acelera la cámara.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Cómo saber que está funcionando</strong>
+    <p>El contador de arriba a la derecha está visible (en el modo 3, con la fila <strong>WITH FG</strong>), el monitor va fijo a su frecuencia máxima y con <span class="opt">Show original (A/B)</span> notas la diferencia. Si el contador desaparece, XPAR se ha apartado y estás viendo el juego solo.</p>
+  </div>
+</section>
 
 <section class="phase" data-phase="0">
   <div class="phase-head"><span class="phase-num">0</span><h2>Copia de seguridad</h2><span class="count"></span></div>
@@ -230,8 +302,8 @@ ShowAllSettings=1</span>
     <li><input type="checkbox" id="p3-1"><label for="p3-1"><span class="t">Modo de pantalla: <strong>ventana sin bordes</strong>.</span>
       <span class="sub">Si el juego solo ofrece pantalla completa exclusiva, marca <span class="opt">Force a borderless window</span> en el panel de XPAR y reinicia el juego.</span></label></li>
     <li><input type="checkbox" id="p3-2"><label for="p3-2"><span class="t">DLSS Calidad con Ray Reconstruction y Reflex, como siempre.</span></label></li>
-    <li><input type="checkbox" id="p3-3"><label for="p3-3"><span class="t"><strong>Generación de fotogramas apagada</strong>: la del juego (Frame Generation, multi o dinámica) y la de OptiScaler (OptiFG o FSR FG).</span>
-      <span class="sub">Con el motor NVIDIA Latewarp, XPAR se pausa si hay cualquier generación de fotogramas activa.</span></label></li>
+    <li><input type="checkbox" id="p3-3"><label for="p3-3"><span class="t">Para empezar (modos 1 y 2), <strong>generación de fotogramas apagada</strong>: la del juego (Frame Generation, multi o dinámica) y la de OptiScaler (OptiFG, FSR FG o XeFG).</span>
+      <span class="sub">Con el motor NVIDIA Latewarp, XPAR se aparta si hay cualquier generación de fotogramas activa. En el modo 3 activarás la DLSS FG del juego en x2.</span></label></li>
     <li><input type="checkbox" id="p3-4"><label for="p3-4"><span class="t">En OptiScaler, para esta prueba, deja que el juego use DLSS de verdad (sin cambiar DLSS por otro escalador).</span>
       <span class="sub">XPAR saca cámara, profundidad y HUD de lo que el juego le pasa a DLSS. Si OptiScaler lo sustituye, puede que no los vea.</span></label></li>
     <li><input type="checkbox" id="p3-5"><label for="p3-5"><span class="t">RenoDX: si te deja elegir la salida HDR entre scRGB y HDR10, usa HDR10.</span>
@@ -247,9 +319,9 @@ ShowAllSettings=1</span>
       <span class="sub">Lee la línea de estado y los avisos: limitador de FPS, programación de GPU, memoria de vídeo. Si alguno está en rojo, arréglalo antes de seguir.</span></label></li>
     <li><input type="checkbox" id="p4-3"><label for="p4-3"><span class="t">Deja activado <span class="opt">Frame counter</span> y activa <span class="opt">Latency under the frame counter</span>, si tu versión lo tiene.</span>
       <span class="sub">El contador muestra <strong>GAME</strong> (FPS del juego que recibe XPAR) y <strong>OUT</strong> (imágenes por segundo que enseña). Debajo, <strong>FT</strong> es el tiempo de fotograma del juego y <strong>XPAR</strong> los milisegundos que añade (+) o quita (−) frente a la latencia propia del juego. Es tu medida.</span></label></li>
-    <li><input type="checkbox" id="p4-4"><label for="p4-4"><span class="t">Primero con el motor por defecto (XPAR): gira la cámara unos segundos para que aprenda cómo responde a tu ratón y mira que OUT suba a la frecuencia del monitor.</span>
+    <li><input type="checkbox" id="p4-4"><label for="p4-4"><span class="t">Empieza por el <a href="#motores">modo 2</a> (motor XPAR, que viene de serie): gira la cámara unos segundos para que aprenda cómo responde a tu ratón y mira que OUT suba a la frecuencia del monitor.</span>
       <span class="sub">Si la cámara se deforma raro al principio, sigue girando: busca la cámara del juego por su cuenta. <span class="opt">Reset camera model</span> la vuelve a aprender.</span></label></li>
-    <li><input type="checkbox" id="p4-5"><label for="p4-5"><span class="t">Cambia a <strong>Warp → Warp engine → NVIDIA Latewarp</strong>.</span>
+    <li><input type="checkbox" id="p4-5"><label for="p4-5"><span class="t">Para el modo 1, cambia a <strong>Warp → Warp engine → NVIDIA Latewarp</strong> (con la generación de fotogramas apagada).</span>
       <span class="sub">Cada actualización de XPAR lo devuelve a su motor propio: habrá que elegirlo otra vez.</span></label></li>
     <li><input type="checkbox" id="p4-6"><label for="p4-6"><span class="t">Compara con <span class="opt">Show original (A/B)</span>: alterna y gira la cámara.</span></label></li>
   </ul>
@@ -263,9 +335,9 @@ ShowAllSettings=1</span>
       <thead><tr><th>Prueba</th><th>Motor y generación</th><th>GAME</th><th>OUT</th><th>XPAR (ms)</th><th>Impresión</th></tr></thead>
       <tbody>
         <tr data-row="0"><td class="case">0 · Base</td><td>XPAR apagado (sin <span class="opt">Enable reprojection</span>)</td><td><input id="r0-game" inputmode="decimal" aria-label="GAME en la prueba base"></td><td><input id="r0-out" inputmode="decimal" aria-label="OUT en la prueba base"></td><td><input id="r0-xpar" inputmode="decimal" aria-label="XPAR ms en la prueba base"></td><td><input class="wide" id="r0-note" aria-label="Impresión de la prueba base"></td></tr>
-        <tr data-row="1"><td class="case">A · Latewarp</td><td>NVIDIA Latewarp, sin generación de fotogramas</td><td><input id="r1-game" inputmode="decimal" aria-label="GAME en la prueba A"></td><td><input id="r1-out" inputmode="decimal" aria-label="OUT en la prueba A"></td><td><input id="r1-xpar" inputmode="decimal" aria-label="XPAR ms en la prueba A"></td><td><input class="wide" id="r1-note" aria-label="Impresión de la prueba A"></td></tr>
-        <tr data-row="2"><td class="case">B · XPAR</td><td>Motor XPAR, sin generación de fotogramas</td><td><input id="r2-game" inputmode="decimal" aria-label="GAME en la prueba B"></td><td><input id="r2-out" inputmode="decimal" aria-label="OUT en la prueba B"></td><td><input id="r2-xpar" inputmode="decimal" aria-label="XPAR ms en la prueba B"></td><td><input class="wide" id="r2-note" aria-label="Impresión de la prueba B"></td></tr>
-        <tr data-row="3"><td class="case">C · XPAR + FG</td><td>Motor XPAR + DLSS Frame Generation x2 (luego x3 o x4; x6 no compensa)</td><td><input id="r3-game" inputmode="decimal" aria-label="GAME en la prueba C"></td><td><input id="r3-out" inputmode="decimal" aria-label="OUT en la prueba C"></td><td><input id="r3-xpar" inputmode="decimal" aria-label="XPAR ms en la prueba C"></td><td><input class="wide" id="r3-note" aria-label="Impresión de la prueba C"></td></tr>
+        <tr data-row="1"><td class="case">A · Modo 1</td><td>NVIDIA Latewarp, sin generación de fotogramas</td><td><input id="r1-game" inputmode="decimal" aria-label="GAME en la prueba A"></td><td><input id="r1-out" inputmode="decimal" aria-label="OUT en la prueba A"></td><td><input id="r1-xpar" inputmode="decimal" aria-label="XPAR ms en la prueba A"></td><td><input class="wide" id="r1-note" aria-label="Impresión de la prueba A"></td></tr>
+        <tr data-row="2"><td class="case">B · Modo 2</td><td>Motor XPAR, sin generación de fotogramas</td><td><input id="r2-game" inputmode="decimal" aria-label="GAME en la prueba B"></td><td><input id="r2-out" inputmode="decimal" aria-label="OUT en la prueba B"></td><td><input id="r2-xpar" inputmode="decimal" aria-label="XPAR ms en la prueba B"></td><td><input class="wide" id="r2-note" aria-label="Impresión de la prueba B"></td></tr>
+        <tr data-row="3"><td class="case">C · Modo 3</td><td>Motor XPAR + DLSS Frame Generation x2 (luego x3 o x4; x6 no compensa)</td><td><input id="r3-game" inputmode="decimal" aria-label="GAME en la prueba C"></td><td><input id="r3-out" inputmode="decimal" aria-label="OUT en la prueba C"></td><td><input id="r3-xpar" inputmode="decimal" aria-label="XPAR ms en la prueba C"></td><td><input class="wide" id="r3-note" aria-label="Impresión de la prueba C"></td></tr>
       </tbody>
     </table>
   </div>
@@ -305,7 +377,7 @@ ShowAllSettings=1</span>
 </section>
 
 <footer>
-  <p>Basado en el código de RHI 2.9.6.2 (<code>FrameWarpService.cs</code>) y en la documentación de FrameWarp 2.4.0 de xPoiler. Crimson Desert no está en su lista de juegos probados.</p>
+  <p>Basado en el código de RHI 2.9.6.2 (<code>FrameWarpService.cs</code>) y en la documentación de FrameWarp 2.4.0 y 2.5.0 de xPoiler. Crimson Desert no está en su lista de juegos probados.</p>
   <p>Actualizada el 27/11/2026. Las casillas y la tabla se guardan solo en tu navegador.</p>
   <p><a href="./">Más guías</a> · <a href="https://github.com/xPoiler/Reshade-Asynchronous-Reprojection" target="_blank" rel="noopener">FrameWarp (XPAR) en GitHub</a> · <a href="https://github.com/rankftw/rhi" target="_blank" rel="noopener">RHI en GitHub</a></p>
 </footer>
