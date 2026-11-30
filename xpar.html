@@ -269,7 +269,7 @@ ShowAllSettings=1</span>
       </tbody>
     </table>
   </div>
-  <p class="sub">En la prueba C, GAME no cuenta las imágenes generadas; mira la fila <strong>WITH FG</strong> del contador. Qué mirar en «Impresión»: si el HUD se queda quieto, bordes al girar rápido, si el personaje tiembla, sensación al apuntar.</p>
+  <p class="sub">La prueba C necesita <strong>Warp engine → XPAR</strong>: con NVIDIA Latewarp, XPAR se aparta en cuanto hay generación de fotogramas. En C, GAME no cuenta las imágenes generadas; mira la fila <strong>WITH FG</strong> del contador. Qué mirar en «Impresión»: si el HUD se queda quieto, bordes al girar rápido, si el personaje tiembla, sensación al apuntar.</p>
   <div class="actions">
     <button type="button" id="copy">Copiar resultados</button>
     <button type="button" class="ghost" id="clear">Borrar tabla</button>
@@ -281,7 +281,8 @@ ShowAllSettings=1</span>
 <section class="phase">
   <div class="phase-head"><span class="phase-num">?</span><h2>Si algo falla</h2></div>
   <dl class="trouble">
-    <div><dt>El panel dice que la generación de fotogramas está activa y XPAR está en pausa</dt><dd>Con NVIDIA Latewarp no admite ninguna. Apaga la del juego y la de OptiScaler; XPAR sigue solo.</dd></div>
+    <div><dt>Al activar la generación de fotogramas desaparece el contador de arriba a la derecha</dt><dd>XPAR se ha apartado y no dibuja nada: lo que ves es el juego solo (y G-Sync vuelve a funcionar, por eso puede parecer más fluido). Pasa siempre con el motor NVIDIA Latewarp. Con el motor XPAR solo pasa si la generación de fotogramas no es una que sepa recoger: usa la DLSS Frame Generation del propio juego en x2, no la de OptiScaler ni la dinámica. Con XPAR funcionando, el contador sigue y aparece la fila <strong>WITH FG</strong>.</dd></div>
+    <div><dt>El panel dice que la generación de fotogramas está activa y XPAR está en pausa</dt><dd>Es lo mismo de arriba. Con NVIDIA Latewarp, apaga la generación de fotogramas del juego y la de OptiScaler; para combinarlas, cambia <strong>Warp engine</strong> a XPAR.</dd></div>
     <div><dt>OUT se queda bajo y no llega a la frecuencia del monitor</dt><dd>Algún limitador lo frena, casi siempre el «de la aplicación en segundo plano» del panel de NVIDIA. Revisa también la programación de GPU acelerada por hardware.</dd></div>
     <div><dt>El estado dice «Latewarp unavailable»</dt><dd>Falta la DLL junto a <code>FrameWarpPresenter.exe</code> o el driver no la acepta. Vuelve a poner NVIDIA Latewarp en On desde RHI y mira <code>FrameWarp\logs\presenter.log</code>.</dd></div>
     <div><dt>La imagen sale gris o lavada con HDR</dt><dd>Pasó en la 1.8.0 y se arregló en la 1.9.0; con RenoDX nadie lo ha probado. Prueba la salida HDR10 de RenoDX y apúntalo.</dd></div>
