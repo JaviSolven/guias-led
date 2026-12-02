@@ -706,7 +706,7 @@ th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: u
 <span class="ok">LISTO. El servicio "Puente Hyperion Robobloq" esta funcionando y arrancara
 solo cada vez que enciendas el PC, sin ventanas.</span>
 Ultimas lineas de puente.log:
-… INFO Puente Hyperion -&gt; tira Robobloq, versión 1.3.0
+… INFO Puente Hyperion -&gt; tira Robobloq, versión 1.5.0
 … INFO Llegan colores de Hyperion: 54 LEDs por paquete</pre>
       <p>Pulsa una tecla para cerrar. Si antes usabas <code>arranque_automatico.bat</code>, el instalador ya lo ha quitado.</p></div></li>
   </ol>
@@ -800,7 +800,7 @@ Ultimas lineas de puente.log:
 <!-- 17 -->
 <section class="fase" id="f17" data-titulo="Segunda tira: la barra de abajo">
   <div class="fase-head"><span class="num">17</span><h2>Segunda tira: la barra de abajo</h2><p class="why">Opcional. Con otro kit igual al tuyo puesto en recto debajo del monitor, la luz rodea la pantalla por los cuatro lados.</p></div>
-  <p>En Hyperion sigue habiendo <b>una sola instancia</b>, con los cuatro lados. El puente reparte los colores: los de los lados y arriba van a tu tira de siempre, y los de abajo a la barra. Cada tira se reconoce por su número de serie, así que da igual en qué USB enchufes cada una.</p>
+  <p>En Hyperion sigue habiendo <b>una sola instancia</b>, con los cuatro lados. El puente reparte los colores: los de los lados y arriba van a tu tira de siempre, y los de abajo a la barra. Cada tira se reconoce por su número de serie, así que da igual en qué USB enchufes cada una. Si las dos dan el mismo número de serie (pasa con algunas), usa el puente 1.5.0 o posterior: las distingue por su tamaño y, si también es el mismo, por el USB; en ese caso, enchufa cada una siempre en el mismo.</p>
   <p>De la barra puedes usar solo una parte. Por ejemplo, del LED 1 al 25 debajo del monitor, del 26 al 32 apagados (el trozo que baja hasta la mesa) y del 33 al 54 en el borde de la mesa, repitiendo lo mismo que debajo del monitor.</p>
   <ol class="steps">
     <li><div><p><b>Actualiza el puente</b> a la versión 1.3.0 o posterior, como dice el recuadro «Cómo actualizar el puente» de la fase 16. Copia también <code>configurar_tiras.bat</code> e <code>invertir_barra.bat</code>.</p></div></li>
@@ -961,7 +961,7 @@ Ahora, en Hyperion (en la instancia de siempre, Hardware LED):
     document.getElementById("descarga-pdf").hidden = false;
   } else if (MODO === "web") {
     // En la web, el zip está junto a la página
-    zipEstado.textContent = "Unos 66 KB";
+    zipEstado.textContent = "Unos 71 KB";
     btnZip.addEventListener("click", function () {
       var a = document.createElement("a"); a.href = "hyperion-robobloq.zip"; a.download = "hyperion-robobloq.zip";
       document.body.appendChild(a); a.click(); a.remove();

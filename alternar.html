@@ -114,7 +114,7 @@ footer{color:var(--muted);font-size:.88rem}
     <li>Hyperion instalado y abriéndose en <code>http://localhost:8090</code>.</li>
     <li>DX Light cerrado y quitado del inicio de Windows.</li>
     <li>Saber abrir los <b>Servicios de Windows</b>: tecla Windows, escribe <code>services.msc</code> y pulsa Intro. Ahí está «Puente Hyperion Robobloq», con los botones <b>Detener</b>, <b>Iniciar</b> y <b>Reiniciar</b>.</li>
-    <li>Solo para los perfiles del paso 7: el puente en la <b>versión 1.4.0</b> o posterior. Allí se explica cómo actualizarlo.</li>
+    <li>Solo para los perfiles del paso 7: el puente en la <b>versión 1.5.0</b> o posterior. Allí se explica cómo actualizarlo.</li>
   </ul>
 </section>
 
@@ -159,6 +159,7 @@ footer{color:var(--muted);font-size:.88rem}
   </ol>
   <p class="aviso"><b>No hay que tocar nada más:</b> ni reiniciar el servicio, ni el PC, ni cambiar Hyperion.</p>
   <p class="nota">Mejor no tengas las dos tiras enchufadas a la vez: sin más configuración, el puente usa solo una, la primera que encuentra, y puede no ser la que quieres.</p>
+  <p class="nota"><b>Si prefieres dejarlas enchufadas las dos y apagar a mano la que no usas,</b> también vale. Si algún día el puente coge justo la apagada (la otra se queda con su efecto de fábrica), desenchufa unos segundos la que no usas, o en <code>services.msc</code> pulsa <b>Reiniciar</b>.</p>
 </section>
 
 <!-- 5 -->
@@ -201,20 +202,34 @@ footer{color:var(--muted);font-size:.88rem}
 <section id="perfiles">
   <div class="num">Paso 7 · opcional</div>
   <h2>Perfiles por tira: esquinas exactas en las dos</h2>
-  <p>Solo si con la de 24" alguna esquina no te convence. El puente guarda un <b>perfil para cada tira</b>, reconocida por su número de serie, con cuántos LEDs tiene en cada lado. Así lleva los colores del lado 1 de Hyperion al lado 1 de la tira, los del lado 2 al lado 2, y así. Quedan exactas las dos.</p>
+  <p>Solo si con la de 24" alguna esquina no te convence. El puente guarda un <b>perfil para cada tira</b>, reconocida por su número de serie (y, si las dos dan el mismo, por su tamaño), con cuántos LEDs tiene en cada lado. Así lleva los colores del lado 1 de Hyperion al lado 1 de la tira, los del lado 2 al lado 2, y así. Quedan exactas las dos.</p>
   <p class="aviso"><b>En Hyperion no se carga ningún perfil.</b> Hyperion se queda siempre con la configuración de la de 27" (paso 3). Los perfiles los guarda y los usa el puente.</p>
 
-  <h3>A. Actualizar el puente a la versión 1.4.0</h3>
+  <h3>A. Actualizar el puente a la versión 1.5.0</h3>
   <ol class="pasos">
+    <li>Mira qué versión tienes ahora: abre <code>C:\hyperion-robobloq\puente.log</code> y busca «Puente Hyperion -&gt; tira Robobloq, versión …». Si ya pone 1.5.0, sáltate este apartado.</li>
     <li>Descarga el <a href="hyperion-robobloq.zip" download>paquete del puente</a> y descomprímelo (clic derecho → Extraer todo).</li>
     <li>En <code>services.msc</code>, «Puente Hyperion Robobloq» → <b>Detener</b>.</li>
-    <li><b>Copia de seguridad, antes de tocar nada:</b> en el Explorador, copia la carpeta <code>C:\hyperion-robobloq</code> entera y pégala en <code>C:\</code> con el nombre <code>hyperion-robobloq_1.3.0</code>. Así guardas el puente que tienes ahora, con tu configuración.</li>
+    <li><b>Copia de seguridad, antes de tocar nada:</b> en el Explorador, copia la carpeta <code>C:\hyperion-robobloq</code> entera y pégala en <code>C:\</code> con el nombre de la versión que tienes, por ejemplo <code>hyperion-robobloq_1.4.0</code> (o <code>hyperion-robobloq_1.3.0</code>). Así guardas el puente que tienes ahora, con tu configuración.</li>
     <li>Copia <code>robobloq_bridge.py</code> y <code>perfil_tira.bat</code> del paquete a <code>C:\hyperion-robobloq</code>. Si pregunta, <b>Reemplazar</b>.</li>
     <li>En <code>services.msc</code> → <b>Iniciar</b>.</li>
-    <li>Abre <code>puente.log</code>: tiene que salir «Puente Hyperion -&gt; tira Robobloq, versión 1.4.0».</li>
+    <li>Abre <code>puente.log</code>: tiene que salir «Puente Hyperion -&gt; tira Robobloq, versión 1.5.0».</li>
   </ol>
-  <p class="nota">Mientras no hagas ningún perfil, la versión 1.4.0 funciona exactamente igual que la 1.3.0: los perfiles solo se activan cuando existe <code>perfiles.txt</code>.</p>
-  <p class="nota"><b>Para volver a la versión anterior:</b> en <code>services.msc</code> → <b>Detener</b>; copia <code>robobloq_bridge.py</code> de <code>C:\hyperion-robobloq_1.3.0</code> a <code>C:\hyperion-robobloq</code> → <b>Reemplazar</b>; borra <code>C:\hyperion-robobloq\perfiles.txt</code> si existe; y → <b>Iniciar</b>. Si no hiciste la copia, el <a href="hyperion-robobloq-v1.3.0.zip" download>paquete de la versión 1.3.0</a> sigue en esta web.</p>
+  <p class="nota">Mientras no hagas ningún perfil, la versión 1.5.0 funciona exactamente igual que las anteriores: los perfiles solo se activan cuando existe <code>perfiles.txt</code>. Si ya hiciste perfiles con la 1.4.0, siguen valiendo.</p>
+  <p class="nota"><b>Para volver a la versión anterior:</b> en <code>services.msc</code> → <b>Detener</b>; copia <code>robobloq_bridge.py</code> y <code>perfiles.txt</code> (si existe) de tu copia de seguridad (<code>C:\hyperion-robobloq_1.4.0</code> o <code>_1.3.0</code>) a <code>C:\hyperion-robobloq</code> → <b>Reemplazar</b>. Si volviste a la 1.3.0, borra <code>C:\hyperion-robobloq\perfiles.txt</code>. Luego → <b>Iniciar</b>. Si no hiciste la copia, los paquetes de la <a href="hyperion-robobloq-v1.4.0.zip" download>versión 1.4.0</a> y de la <a href="hyperion-robobloq-v1.3.0.zip" download>1.3.0</a> siguen en esta web.</p>
+
+  <h3>¿Tus dos tiras tienen el mismo número de serie?</h3>
+  <p>Algunas tiras del mismo fabricante dan <b>todas el mismo número de serie</b>. Con la versión 1.5.0 da igual: si el número se repite, el puente distingue cada tira por lo que dice de sí misma, <b>sus pulgadas y su número de LEDs</b>. Tu tira de 24" y la de 27" se distinguen así. Si quieres saber cuál es tu caso:</p>
+  <ol class="pasos">
+    <li>Enchufa <b>las dos</b> tiras y enciéndelas.</li>
+    <li>En <code>services.msc</code>, «Puente Hyperion Robobloq» → <b>Detener</b>.</li>
+    <li>En el Explorador, abre <code>C:\hyperion-robobloq</code>, escribe <code>powershell</code> en la barra de la dirección (arriba, donde pone la ruta) y pulsa Intro. Se abre una ventana azul en esa carpeta.</li>
+    <li>Escribe <code>py -3 robobloq_bridge.py --info</code> y pulsa Intro.
+      <span class="sub">Si salen dos tiras con el mismo número de serie, debajo de cada una pone «Ojo: tiene el mismo número de serie que otra tira; las distingo por el tamaño». Si salen con números distintos, no hay nada de qué preocuparse.</span></li>
+    <li>En <code>services.msc</code> → <b>Iniciar</b>.</li>
+  </ol>
+  <p class="nota"><b>Si hiciste los perfiles con la versión 1.4.0 y tus tiras dan el mismo número de serie,</b> el perfil de la segunda tira sustituyó al de la primera, porque aquella versión creía que eran la misma tira. Haz otra vez los dos perfiles (B y C). Al empezar, el asistente te dirá que hay un perfil «hecho con una versión anterior» y te preguntará si es de la tira enchufada: contesta <b>s</b> si su nombre es el de esa tira (por ejemplo <code>monitor27</code> cuando tienes enchufada la de 27") y <b>n</b> si es el de la otra.</p>
+  <p class="nota">Si un día tuvieras dos tiras <b>iguales</b> (mismo número de serie y mismo tamaño), el puente las distingue por el <b>puerto USB</b>. Entonces sí importa: enchufa cada una siempre en el mismo USB.</p>
 
   <h3>B. Perfil de la tira de 27" (la de Hyperion)</h3>
   <ol class="pasos">
@@ -243,8 +258,9 @@ footer{color:var(--muted);font-size:.88rem}
   </ol>
   <p>Al acabar, <code>perfiles.txt</code> queda más o menos así (con tus números y tus números de serie):</p>
 <pre>hyperion lados=18,30,18
-perfil monitor24 uuid=… lados=15,24,15
-perfil monitor27 uuid=… lados=18,30,18</pre>
+perfil monitor24 uuid=… pulgadas=24 total=54 puerto=… lados=15,24,15
+perfil monitor27 uuid=… pulgadas=27 total=66 puerto=… lados=18,30,18</pre>
+  <p class="nota">Si las dos tiras dan el mismo número de serie, el <code>uuid=</code> sale igual en las dos líneas. Es normal: las distinguen <code>pulgadas=</code> y <code>total=</code> (el número de LEDs de la tira).</p>
   <p class="nota">Desde ahora, cada vez que enchufes una tira, en <code>puente.log</code> saldrá «Perfil «monitor24»: lados … de la tira &lt;- lados … de Hyperion». Si sale «no tiene perfil», esa tira no está en <code>perfiles.txt</code>: hazle su perfil.</p>
   <p class="nota"><b>Para dejar de usar perfiles:</b> borra <code>C:\hyperion-robobloq\perfiles.txt</code>. El puente lo nota en un segundo y vuelve al reparto normal.</p>
 </section>
@@ -275,11 +291,14 @@ perfil monitor27 uuid=… lados=18,30,18</pre>
     <tr><td>La tira copia el otro monitor</td><td>Tienes los dos monitores conectados: elige la pantalla en la captura de Hyperion (paso 5).</td></tr>
     <tr><td><code>perfil_tira.bat</code> dice «No he podido parar el servicio»</td><td>Ciérralo y ejecútalo con clic derecho → Ejecutar como administrador.</td></tr>
     <tr><td><code>perfil_tira.bat</code> dice «Veo 2 tiras»</td><td>Desenchufa una: el perfil se hace con una sola tira enchufada.</td></tr>
+    <tr><td>Con las dos tiras enchufadas, <code>--info</code> enseña una sola</td><td>Con la versión 1.4.0 o anterior, si las dos dan el mismo número de serie, el puente las toma por la misma tira. Actualiza a la 1.5.0 (apartado A del paso 7).</td></tr>
+    <tr><td>Con la de 24" el perfil que usa es el de la de 27" (o al revés)</td><td>Los perfiles se hicieron con la 1.4.0 y tus tiras dan el mismo número de serie. Haz otra vez los dos perfiles con la 1.5.0 (mira «¿Tus dos tiras tienen el mismo número de serie?» en el paso 7).</td></tr>
+    <tr><td>En <code>puente.log</code> sale «… ninguno es del puerto USB donde está ahora»</td><td>Tienes dos tiras iguales y el puente las distingue por el USB. Enchufa cada una en el USB donde hiciste su perfil, o vuelve a hacer su perfil.</td></tr>
     <tr><td>Quieres volver a la versión anterior del puente</td><td>Mira «Para volver a la versión anterior», al final del apartado A del paso 7.</td></tr>
   </table></div>
 </section>
 
-<footer>Actualizado el 30/11/2026.</footer>
+<footer>Actualizado el 02/12/2026.</footer>
 </div>
 </body>
 </html>
