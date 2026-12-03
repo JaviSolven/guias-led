@@ -87,6 +87,7 @@ footer{color:var(--muted);font-size:.88rem}
     <li><a href="#asistente">El asistente de las dos tiras</a></li>
     <li><a href="#abajo">Hyperion: añadir la parte de abajo</a></li>
     <li><a href="#probar">Comprobar que va bien</a></li>
+    <li><a href="#igualar">Igualar la barra con la tira del 27"</a></li>
     <li><a href="#fallos">Si algo falla</a></li>
   </ol>
 </nav>
@@ -180,6 +181,7 @@ footer{color:var(--muted);font-size:.88rem}
     <li>Enchufa el USB de la barra a la torre, en un USB distinto del de la tira del 27". Mejor directamente en la torre que en un hub sin alimentación: cada tira necesita su corriente.</li>
     <li>Comprueba que la tira del 24" sigue desenchufada.</li>
   </ol>
+  <p class="nota">La barra también puede ir en el borde de la mesa, detrás del monitor, haciendo de parte de abajo. Funciona igual, pero si queda más cerca de la pared que la tira del 27" se verá más fuerte: en el paso 9 se iguala.</p>
   <p class="nota">No hace falta saber dónde está el LED 1 de la barra: en el paso 6 el asistente lo enciende en blanco.</p>
 </section>
 
@@ -189,7 +191,7 @@ footer{color:var(--muted);font-size:.88rem}
   <h2>El asistente de las dos tiras</h2>
   <ol class="pasos">
     <li>En <code>C:\hyperion-robobloq</code>, clic derecho en <code>configurar_tiras.bat</code> → <b>Ejecutar como administrador</b> → <b>Sí</b>. Si el servicio está en marcha, lo para mientras configuras y lo vuelve a arrancar al acabar.</li>
-    <li>Tiene que decir <b>«Veo 2 tiras.»</b> Si dice otra cosa, mira el paso 9.</li>
+    <li>Tiene que decir <b>«Veo 2 tiras.»</b> Si dice otra cosa, mira el paso 10.</li>
     <li>Contesta así:</li>
   </ol>
   <div class="tabla"><table>
@@ -199,7 +201,7 @@ footer{color:var(--muted);font-size:.88rem}
     <tr><td>«Ahora hay un LED BLANCO encendido en cada tira: es su LED 1». <b>¿Están los dos LEDs blancos en el mismo lado (los dos a la izquierda o los dos a la derecha)?</b></td><td>Mira el monitor de frente. Si el LED blanco de la tira del 27" y el de la barra están los dos a la izquierda, o los dos a la derecha: <b>s</b>. Si cada uno está en un lado: <b>n</b>.</td></tr>
     <tr><td>«La barra se pinta ahora en bloques de 10 LEDs». <b>Primer LED que queda debajo del monitor [1]</b></td><td><b>Intro</b> (el 1). Si el primer LED de la barra sobresale por el lado del monitor, escribe el primero que quede debajo.</td></tr>
     <tr><td><b>Último LED que queda debajo del monitor [36]</b></td><td><b>Intro</b>: toda la barra queda debajo del monitor. Si algún LED del otro extremo sobresale, escribe el último que quede debajo.</td></tr>
-    <tr><td><b>¿Pones también un trozo en el borde de la mesa? [s/N]</b></td><td><b>Intro</b> (no).</td></tr>
+    <tr><td><b>¿Pones también un trozo en el borde de la mesa? [s/N]</b></td><td><b>Intro</b> (no). Esta pregunta es para cuando un trozo de la barra va debajo del monitor y otro en la mesa, copiando lo mismo. Si toda tu barra va en el borde de la mesa haciendo de parte de abajo, también es <b>no</b>: en las dos preguntas anteriores ya has dicho que son todos sus LEDs.</td></tr>
     <tr><td>«Ahora: VERDE = debajo del monitor; apagado = lo demás». <b>¿Está bien?</b></td><td>Si la barra está en verde donde queda debajo del monitor: <b>s</b> (Intro). Si no, <b>n</b> y vuelve a contestar los dos LEDs.</td></tr>
   </table></div>
   <p>Al final verás algo así:</p>
@@ -257,8 +259,40 @@ Ahora, en Hyperion (en la instancia de siempre, Hardware LED):
 </section>
 
 <!-- 9 -->
+<section id="igualar">
+  <div class="num">Paso 9 · si hace falta</div>
+  <h2>Igualar la barra con la tira del 27"</h2>
+  <p>Si la barra queda más cerca de la pared que la tira del 27" (por ejemplo, en el borde de la mesa), su luz se abre menos y se concentra en una franja más pequeña, así que se ve más fuerte. Se iguala en Hyperion, con un perfil de color solo para la barra, y, si hace falta, en el montaje.</p>
+
+  <h3>A. Un perfil de color solo para la barra</h3>
+  <ol class="pasos">
+    <li>En Hyperion, en los ajustes de color (la calibración de color), crea un segundo perfil. Cada perfil tiene un campo con los <b>LEDs a los que se aplica</b>.</li>
+    <li>El perfil de la tira del 27" va del 0 al último LED de los lados, y el de la barra, los de abajo, que son los últimos. Hyperion empieza a contar en 0: con el ejemplo de la guía (66 + 36), la tira del 27" va del <b>0 al 65</b> y la barra del <b>66 al 101</b>.
+      <span class="sub">Con tus números: la barra empieza en el total de la tira del 27" y acaba en el «Número de LEDs» del asistente menos 1.</span></li>
+    <li><b>Comprueba que está bien:</b> pon un momento el brillo del perfil de la barra a 0. Se tiene que apagar <b>solo la barra</b>. Si se apaga también un trozo de la otra tira, corrige los números. Luego vuelve a subirle el brillo.</li>
+  </ol>
+
+  <h3>B. Ajustar el brillo</h3>
+  <ol class="pasos">
+    <li>Pon una luz fija: en el <b>control remoto</b> de Hyperion, elige un color, por ejemplo un blanco suave.</li>
+    <li>Baja el <b>brillo</b> del perfil de la barra poco a poco, hasta que la luz que deja en la pared se vea igual de fuerte que la de la tira del 27".</li>
+    <li>Deja la <b>saturación igual en los dos perfiles</b>. Si se la bajas a la barra, sus colores salen más pálidos que en el 27" y se nota la diferencia de tono.</li>
+    <li>Prueba un rojo, un verde y un azul. Si la barra tira más a un color que la otra tira, corrígelo con los ajustes de rojo, verde y azul de su perfil.</li>
+    <li>Quita el color fijo y prueba una película o un juego con escenas oscuras. Si en lo oscuro la barra se apaga antes que la del 27", le has bajado demasiado el brillo: súbeselo un poco y compensa con el montaje (apartado C).</li>
+  </ol>
+
+  <h3>C. En el montaje (lo que más iguala)</h3>
+  <ul class="lista">
+    <li><b>Inclínala</b> unos 45°, mirando hacia abajo y hacia la pared, en vez de directa a la pared: la luz se reparte en más superficie.</li>
+    <li><b>Sepárala</b> un poco de la pared: 3 o 4 cm ya se notan.</li>
+    <li><b>Ponle un difusor:</b> un perfil de aluminio para tiras LED con tapa opal (lechosa), del ancho de tu tira. Quita los puntos de luz, la suaviza y queda más limpio.</li>
+  </ul>
+  <p class="nota">Los nombres de los menús de Hyperion pueden cambiar un poco según la versión. Si no ves los perfiles o el campo de los LEDs, sube el nivel de ajustes a Avanzado con el icono de la llave.</p>
+</section>
+
+<!-- 10 -->
 <section id="fallos">
-  <div class="num">Paso 9</div>
+  <div class="num">Paso 10</div>
   <h2>Si algo falla</h2>
   <div class="tabla"><table>
     <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
@@ -271,13 +305,15 @@ Ahora, en Hyperion (en la instancia de siempre, Hardware LED):
     <tr><td>La barra se queda corta o pinta fuera del monitor</td><td>Vuelve a ejecutar <code>configurar_tiras.bat</code> y revisa el primer y el último LED que quedan debajo del monitor.</td></tr>
     <tr><td>En <code>puente.log</code> sale «Falta la tira «barra»»</td><td>La barra está desenchufada o no responde. Enchúfala: el puente la busca cada 3 segundos. Mientras tanto, la del 27" sigue funcionando.</td></tr>
     <tr><td>En <code>puente.log</code> sale «No uso la tira de …»</td><td>Solo pasa con dos tiras iguales (mismo número de serie y mismo tamaño), que el puente distingue por el USB. Vuelve a enchufar cada una en su USB de antes, o repite <code>configurar_tiras.bat</code>.</td></tr>
+    <tr><td>La barra se ve más fuerte que la tira del 27"</td><td>Está más cerca de la pared. Iguálala con un perfil de color solo para ella y, si hace falta, inclinándola o con un difusor (paso 9).</td></tr>
+    <tr><td>Al bajar el brillo de la barra en Hyperion se oscurece también un trozo de la otra tira</td><td>El perfil de la barra tiene mal los LEDs a los que se aplica. Corrige los números (paso 9, apartado A).</td></tr>
     <tr><td>La luz copia el otro monitor</td><td>En la captura de pantalla de Hyperion, elige el monitor de 27" (paso 7, punto 6).</td></tr>
     <tr><td>Quieres volver a usar solo la tira del 27"</td><td>Borra <code>C:\hyperion-robobloq\tiras.txt</code>: el puente lo nota en un segundo. En Hyperion, deja el número de LEDs de la tira del 27" y abajo en 0.</td></tr>
     <tr><td>Quieres volver a alternar la del 24" y la del 27"</td><td>Borra <code>C:\hyperion-robobloq\tiras.txt</code> y sigue la <a href="alternar.html">guía de alternar</a>.</td></tr>
   </table></div>
 </section>
 
-<footer>Actualizado el 02/12/2026.</footer>
+<footer>Actualizado el 03/12/2026.</footer>
 </div>
 </body>
 </html>
